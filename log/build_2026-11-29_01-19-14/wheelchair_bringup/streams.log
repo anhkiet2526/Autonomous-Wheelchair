@@ -1,0 +1,35 @@
+[2.103s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup': AMENT_PREFIX_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description LD_LIBRARY_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_bringup build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log --install-scripts $base/lib/wheelchair_bringup --single-version-externally-managed install_data
+[2.355s] running egg_info
+[2.359s] creating ../../build/wheelchair_bringup/wheelchair_bringup.egg-info
+[2.359s] writing ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/PKG-INFO
+[2.359s] writing dependency_links to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/dependency_links.txt
+[2.359s] writing entry points to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/entry_points.txt
+[2.359s] writing requirements to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/requires.txt
+[2.359s] writing top-level names to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/top_level.txt
+[2.359s] writing manifest file '../../build/wheelchair_bringup/wheelchair_bringup.egg-info/SOURCES.txt'
+[2.361s] reading manifest file '../../build/wheelchair_bringup/wheelchair_bringup.egg-info/SOURCES.txt'
+[2.361s] writing manifest file '../../build/wheelchair_bringup/wheelchair_bringup.egg-info/SOURCES.txt'
+[2.361s] running build
+[2.361s] running build_py
+[2.361s] creating /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build
+[2.361s] creating /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build/lib
+[2.361s] creating /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build/lib/wheelchair_bringup
+[2.362s] copying wheelchair_bringup/__init__.py -> /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build/lib/wheelchair_bringup
+[2.362s] running install
+[2.362s] running install_lib
+[2.363s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages/wheelchair_bringup
+[2.364s] copying /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build/lib/wheelchair_bringup/__init__.py -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages/wheelchair_bringup
+[2.366s] byte-compiling /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages/wheelchair_bringup/__init__.py to __init__.cpython-310.pyc
+[2.367s] running install_data
+[2.368s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/ament_index
+[2.370s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/ament_index/resource_index
+[2.370s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/ament_index/resource_index/packages
+[2.370s] copying resource/wheelchair_bringup -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/ament_index/resource_index/packages
+[2.370s] copying package.xml -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup
+[2.370s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/launch
+[2.370s] copying launch/wheelchair_real.launch.py -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/launch
+[2.373s] running install_egg_info
+[2.376s] Copying ../../build/wheelchair_bringup/wheelchair_bringup.egg-info to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages/wheelchair_bringup-0.0.0-py3.10.egg-info
+[2.379s] running install_scripts
+[2.407s] writing list of installed files to '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log'
+[2.443s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup' returned '0': AMENT_PREFIX_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description LD_LIBRARY_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_bringup build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log --install-scripts $base/lib/wheelchair_bringup --single-version-externally-managed install_data

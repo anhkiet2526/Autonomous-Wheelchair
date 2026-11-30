@@ -1,0 +1,274 @@
+<?xml version="1.0"?>
+<robot name="autonomous_wheelchair"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="visual_only" default="false"/>
+
+  <!-- Kích thước -->
+  <xacro:property name="wheel_width" value="0.05"/>
+  <xacro:property name="wheel_radius" value="0.228625"/>
+  <xacro:property name="wheel_separation" value="0.535"/>
+  <xacro:property name="drive_wheel_z" value="-0.051375"/>
+
+  <xacro:property name="base_length" value="0.65"/>
+  <xacro:property name="base_width" value="0.55"/>
+  <xacro:property name="base_height" value="0.14"/>
+
+  <xacro:property name="caster_radius" value="0.06"/>
+  <xacro:property name="caster_width" value="0.04"/>
+
+  <!-- Vật liệu -->
+  <material name="blue">
+    <color rgba="0.1 0.25 0.8 1"/>
+  </material>
+
+  <material name="black">
+    <color rgba="0.08 0.08 0.08 1"/>
+  </material>
+
+  <material name="gray">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+
+  <material name="metal">
+    <color rgba="0.25 0.27 0.3 1"/>
+  </material>
+
+  <!-- Thân xe và hình hai bánh chủ động -->
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <visual name="base_visual">
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <box size="${base_length} ${base_width} ${base_height}"/>
+      </geometry>
+      <material name="metal"/>
+    </visual>
+
+    <visual name="left_drive_wheel_visual">
+      <origin xyz="0 ${wheel_separation/2} ${drive_wheel_z}"
+              rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <visual name="right_drive_wheel_visual">
+      <origin xyz="0 ${-wheel_separation/2} ${drive_wheel_z}"
+              rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <box size="${base_length} ${base_width} ${base_height}"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="25.0"/>
+      <inertia ixx="0.85" ixy="0" ixz="0"
+               iyy="1.10" iyz="0" izz="1.50"/>
+    </inertial>
+  </link>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.28"/>
+  </joint>
+
+  <!-- Khớp bánh chủ động dùng cho cấu hình phần cứng -->
+  <xacro:macro name="drive_wheel" params="side y">
+    <link name="${side}_wheel_link">
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <mass value="2.0"/>
+        <inertia ixx="0.02655" ixy="0" ixz="0"
+                 iyy="0.05227" iyz="0" izz="0.02655"/>
+      </inertial>
+    </link>
+
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel_link"/>
+      <origin xyz="0 ${y} ${drive_wheel_z}"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:unless value="$(arg visual_only)">
+    <xacro:drive_wheel side="left" y="${wheel_separation/2}"/>
+    <xacro:drive_wheel side="right" y="${-wheel_separation/2}"/>
+  </xacro:unless>
+
+  <!-- Bánh phụ phía trước -->
+  <xacro:macro name="caster" params="side y">
+    <link name="${side}_caster_fork">
+      <visual>
+        <origin xyz="0 0 -0.04"/>
+        <geometry>
+          <box size="0.05 0.045 0.14"/>
+        </geometry>
+        <material name="metal"/>
+      </visual>
+    </link>
+
+    <joint name="${side}_caster_fork_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${side}_caster_fork"/>
+      <origin xyz="0.25 ${y} -0.13"/>
+    </joint>
+
+    <link name="${side}_caster_wheel">
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry>
+          <cylinder radius="${caster_radius}" length="${caster_width}"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+        <geometry>
+          <cylinder radius="${caster_radius}" length="${caster_width}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${side}_caster_wheel_joint" type="fixed">
+      <parent link="${side}_caster_fork"/>
+      <child link="${side}_caster_wheel"/>
+      <origin xyz="0 0 -0.09"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:caster side="left" y="0.20"/>
+  <xacro:caster side="right" y="-0.20"/>
+
+  <!-- Ghế -->
+  <link name="seat_link">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <box size="0.42 0.42 0.07"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="seat_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="seat_link"/>
+    <origin xyz="-0.05 0 0.22"/>
+  </joint>
+
+  <!-- Tựa lưng -->
+  <link name="backrest_link">
+    <visual>
+      <origin xyz="0 0 0.25"/>
+      <geometry>
+        <box size="0.07 0.42 0.50"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="backrest_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="backrest_link"/>
+    <origin xyz="-0.30 0 0.28"/>
+  </joint>
+
+  <!-- Tay vịn -->
+  <xacro:macro name="armrest" params="side y">
+    <link name="${side}_armrest">
+      <visual>
+        <geometry>
+          <box size="0.48 0.045 0.04"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+
+    <joint name="${side}_armrest_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${side}_armrest"/>
+      <origin xyz="-0.03 ${y} 0.38"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:armrest side="left" y="0.27"/>
+  <xacro:armrest side="right" y="-0.27"/>
+
+  <!-- IMU MPU6050 -->
+  <link name="imu_link">
+    <visual>
+      <geometry>
+        <box size="0.04 0.04 0.02"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.10" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Camera chiều sâu -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.08 0.04 0.04"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.30 0 0.40" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Plugin đọc Serial -->
+  <xacro:unless value="$(arg visual_only)">
+    <ros2_control name="WheelchairSystem" type="system">
+      <hardware>
+        <plugin>wheelchair_hardware/WheelchairSystem</plugin>
+        <param name="serial_port">/dev/ttyACM0</param>
+        <param name="left_counts_per_revolution">8192</param>
+        <param name="right_counts_per_revolution">4000</param>
+      </hardware>
+
+      <joint name="left_wheel_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+
+      <joint name="right_wheel_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+  </xacro:unless>
+
+</robot>

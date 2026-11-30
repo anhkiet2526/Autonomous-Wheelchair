@@ -1,0 +1,71 @@
+[0.073s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/anhkiet/Autonomous-Wheelchair/src/wheelchair_hardware -DCMAKE_INSTALL_PREFIX=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware
+[0.274s] -- The C compiler identification is GNU 11.4.0
+[0.399s] -- The CXX compiler identification is GNU 11.4.0
+[0.416s] -- Detecting C compiler ABI info
+[0.557s] -- Detecting C compiler ABI info - done
+[0.565s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.565s] -- Detecting C compile features
+[0.566s] -- Detecting C compile features - done
+[0.570s] -- Detecting CXX compiler ABI info
+[0.686s] -- Detecting CXX compiler ABI info - done
+[0.706s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.707s] -- Detecting CXX compile features
+[0.707s] -- Detecting CXX compile features - done
+[0.717s] -- Found ament_cmake: 1.3.15 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.983s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.084s] -- Found rclcpp: 16.0.23 (/opt/ros/humble/share/rclcpp/cmake)
+[1.153s] -- Found rosidl_generator_c: 3.1.10 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.170s] -- Found rosidl_adapter: 3.1.10 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.170s] -- Found rosidl_generator_cpp: 3.1.10 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.183s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.209s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.294s] -- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.294s] -- Found rmw_fastrtps_cpp: 6.2.11 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.462s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.492s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.542s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.551s] -- Looking for pthread.h
+[1.663s] -- Looking for pthread.h - found
+[1.664s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.838s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.839s] -- Found Threads: TRUE  
+[1.897s] -- Found rclcpp_lifecycle: 16.0.23 (/opt/ros/humble/share/rclcpp_lifecycle/cmake)
+[1.920s] -- Found hardware_interface: 2.54.4 (/opt/ros/humble/share/hardware_interface/cmake)
+[2.061s] -- Found nav_msgs: 4.9.2 (/opt/ros/humble/share/nav_msgs/cmake)
+[2.081s] -- Found tf2: 0.25.24 (/opt/ros/humble/share/tf2/cmake)
+[2.087s] -- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)
+[2.228s] -- Configuring done
+[2.256s] -- Generating done
+[2.264s] -- Build files have been written to: /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware
+[2.282s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/anhkiet/Autonomous-Wheelchair/src/wheelchair_hardware -DCMAKE_INSTALL_PREFIX=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware
+[2.282s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware -- -j3 -l3
+[2.366s] [ 50%] [32mBuilding CXX object CMakeFiles/wheelchair_system.dir/src/wheelchair_system.cpp.o[0m
+[15.075s] [100%] [32m[1mLinking CXX shared library libwheelchair_system.so[0m
+[15.944s] [100%] Built target wheelchair_system
+[15.987s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware -- -j3 -l3
+[16.002s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware
+[16.019s] -- Install configuration: ""
+[16.020s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/wheelchair_hardware.xml
+[16.021s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/libwheelchair_system.so
+[16.025s] -- Set runtime path of "/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/libwheelchair_system.so" to ""
+[16.025s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/include
+[16.025s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/include/wheelchair_hardware
+[16.025s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/include/wheelchair_hardware/wheelchair_system.hpp
+[16.026s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/wheelchair_hardware.xml
+[16.028s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/package_run_dependencies/wheelchair_hardware
+[16.028s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/parent_prefix_path/wheelchair_hardware
+[16.029s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/ament_prefix_path.sh
+[16.030s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/ament_prefix_path.dsv
+[16.031s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/path.sh
+[16.034s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/path.dsv
+[16.034s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.bash
+[16.035s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.sh
+[16.035s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.zsh
+[16.035s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.dsv
+[16.035s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.dsv
+[16.037s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/packages/wheelchair_hardware
+[16.039s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/wheelchair_hardware
+[16.040s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/cmake/wheelchair_hardwareConfig.cmake
+[16.041s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/cmake/wheelchair_hardwareConfig-version.cmake
+[16.042s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.xml
+[16.049s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware

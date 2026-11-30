@@ -8,8 +8,6 @@ setup.py
 ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/requires.txt
 ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/top_level.txt
 ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/zip-safe
+launch/wheelchair_real.launch.py
 resource/wheelchair_bringup
-test/test_copyright.py
-test/test_flake8.py
-test/test_pep257.py
 wheelchair_bringup/__init__.py
