@@ -25,3 +25,4 @@ ros2 run tf2_ros tf2_echo odom base_footprint
 
 RViz2 mở cùng launch và dùng Fixed Frame odom. Đóng Serial Monitor trước
 khi chạy launch để plugin đọc được cổng.
+dfdfdfff
