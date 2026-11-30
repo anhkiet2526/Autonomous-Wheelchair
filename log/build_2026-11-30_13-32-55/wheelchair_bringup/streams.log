@@ -1,0 +1,20 @@
+[1.671s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup': CMAKE_PREFIX_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_simulation:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_navigation:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_localization:/home/anhkiet/ros_ws/install/my_cpp_pkg LD_LIBRARY_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_bringup build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log --install-scripts $base/lib/wheelchair_bringup --single-version-externally-managed install_data
+[2.143s] running egg_info
+[2.156s] writing ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/PKG-INFO
+[2.156s] writing dependency_links to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/dependency_links.txt
+[2.156s] writing entry points to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/entry_points.txt
+[2.156s] writing requirements to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/requires.txt
+[2.157s] writing top-level names to ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/top_level.txt
+[2.157s] reading manifest file '../../build/wheelchair_bringup/wheelchair_bringup.egg-info/SOURCES.txt'
+[2.158s] writing manifest file '../../build/wheelchair_bringup/wheelchair_bringup.egg-info/SOURCES.txt'
+[2.159s] running build
+[2.159s] running build_py
+[2.162s] running install
+[2.164s] running install_lib
+[2.168s] running install_data
+[2.169s] running install_egg_info
+[2.175s] removing '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages/wheelchair_bringup-0.0.0-py3.10.egg-info' (and everything under it)
+[2.178s] Copying ../../build/wheelchair_bringup/wheelchair_bringup.egg-info to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages/wheelchair_bringup-0.0.0-py3.10.egg-info
+[2.181s] running install_scripts
+[2.213s] writing list of installed files to '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log'
+[2.254s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup' returned '0': CMAKE_PREFIX_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_simulation:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_navigation:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_localization:/home/anhkiet/ros_ws/install/my_cpp_pkg LD_LIBRARY_PATH=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_bringup build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log --install-scripts $base/lib/wheelchair_bringup --single-version-externally-managed install_data
