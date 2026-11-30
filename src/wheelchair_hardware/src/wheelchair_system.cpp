@@ -16,6 +16,8 @@
 #include "pluginlib/class_list_macros.hpp"
 #include "hardware_interface/types/hardware_interface_type_values.hpp"
 #include "geometry_msgs/msg/transform_stamped.hpp"
+#include <iomanip>
+#include <locale>
 
 namespace wheelchair_hardware
 {
@@ -24,6 +26,7 @@ namespace
 {
 constexpr double PI = 3.14159265358979323846;
 constexpr double SERIAL_TIMEOUT_SECONDS = 0.5;
+constexpr auto CMD_TIMEOUT = std::chrono::milliseconds(200);
 }
 
 hardware_interface::CallbackReturn WheelchairSystem::on_init(
@@ -186,6 +189,18 @@ hardware_interface::CallbackReturn WheelchairSystem::on_activate(
 
     tcflush(serial_fd_, TCIFLUSH);
 
+    cmd_active_ = false;
+    if (!send_velocity_command(0.0, 0.0))
+    {
+        return hardware_interface::CallbackReturn::ERROR;
+    }
+
+    // write() takes the latest command directly from this subscription.
+    cmd_vel_sub_ = imu_node_->create_subscription<geometry_msgs::msg::Twist>(
+        "/cmd_vel",
+        rclcpp::QoS(1),
+        [](geometry_msgs::msg::Twist::ConstSharedPtr) {});
+
     encoder_count_ = {0, 0};
     previous_encoder_count_ = {0, 0};
 
@@ -218,9 +233,16 @@ hardware_interface::CallbackReturn WheelchairSystem::on_activate(
 hardware_interface::CallbackReturn WheelchairSystem::on_deactivate(
     const rclcpp_lifecycle::State &)
 {
+    cmd_vel_sub_.reset();
+    cmd_active_ = false;
+
+    const bool stop_sent =
+        serial_fd_ < 0 || send_velocity_command(0.0, 0.0);
     close_serial();
 
-    return hardware_interface::CallbackReturn::SUCCESS;
+    return stop_sent
+        ? hardware_interface::CallbackReturn::SUCCESS
+        : hardware_interface::CallbackReturn::ERROR;
 }
 
 // ======================================================
@@ -562,11 +584,70 @@ hardware_interface::return_type WheelchairSystem::read(
     return hardware_interface::return_type::OK;
 }
 
+bool WheelchairSystem::send_velocity_command(double v, double w)
+{
+    if (serial_fd_ < 0)
+    {
+        return false;
+    }
+
+    std::ostringstream stream;
+    stream.imbue(std::locale::classic());
+    stream << std::fixed << std::setprecision(3)
+           << "CMD," << v << ',' << w << '\n';
+
+    const std::string frame = stream.str();
+    const ssize_t written = ::write(serial_fd_, frame.data(), frame.size());
+
+    if (written == static_cast<ssize_t>(frame.size()))
+    {
+        return true;
+    }
+
+    RCLCPP_ERROR(
+        imu_node_->get_logger(),
+        "Serial TX failed or was incomplete. Closing serial.");
+    close_serial();
+    return false;
+}
+
 hardware_interface::return_type WheelchairSystem::write(
     const rclcpp::Time &,
     const rclcpp::Duration &)
 {
-    // Chưa gửi lệnh điều khiển động cơ.
+    if (serial_fd_ < 0 || !cmd_vel_sub_)
+    {
+        return hardware_interface::return_type::ERROR;
+    }
+
+    const auto now = std::chrono::steady_clock::now();
+    geometry_msgs::msg::Twist msg;
+    rclcpp::MessageInfo info;
+
+    if (cmd_vel_sub_->take(msg, info))
+    {
+        const bool valid =
+            std::isfinite(msg.linear.x) && std::isfinite(msg.angular.z);
+        const double v = valid ? msg.linear.x : 0.0;
+        const double w = valid ? msg.angular.z : 0.0;
+
+        if (!send_velocity_command(v, w))
+        {
+            return hardware_interface::return_type::ERROR;
+        }
+
+        last_cmd_time_ = now;
+        cmd_active_ = v != 0.0 || w != 0.0;
+    }
+    else if (cmd_active_ && now - last_cmd_time_ >= CMD_TIMEOUT)
+    {
+        cmd_active_ = false;
+
+        if (!send_velocity_command(0.0, 0.0))
+        {
+            return hardware_interface::return_type::ERROR;
+        }
+    }
 
     return hardware_interface::return_type::OK;
 }

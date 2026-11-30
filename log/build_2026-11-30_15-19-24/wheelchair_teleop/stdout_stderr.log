@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating wheelchair_teleop.egg-info
+writing wheelchair_teleop.egg-info/PKG-INFO
+writing dependency_links to wheelchair_teleop.egg-info/dependency_links.txt
+writing entry points to wheelchair_teleop.egg-info/entry_points.txt
+writing requirements to wheelchair_teleop.egg-info/requires.txt
+writing top-level names to wheelchair_teleop.egg-info/top_level.txt
+writing manifest file 'wheelchair_teleop.egg-info/SOURCES.txt'
+reading manifest file 'wheelchair_teleop.egg-info/SOURCES.txt'
+writing manifest file 'wheelchair_teleop.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair-teleop.egg-link (link to .)
+Installing wheelchair_gui script to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/wheelchair_teleop
+
+Installed /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop
+running symlink_data
+creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/ament_index
+creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/ament_index/resource_index
+creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/ament_index/resource_index/packages
+symbolically linking /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/resource/wheelchair_teleop -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/ament_index/resource_index/packages
+symbolically linking /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/package.xml -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop

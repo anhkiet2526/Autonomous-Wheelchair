@@ -17,6 +17,7 @@
 #include "nav_msgs/msg/odometry.hpp"
 
 #include "tf2_ros/transform_broadcaster.h"
+#include "geometry_msgs/msg/twist.hpp"
 
 namespace wheelchair_hardware
 {
@@ -87,6 +88,11 @@ private:
 
     rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr
         odom_publisher_;
+    rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_sub_;
+    bool cmd_active_ = false;
+    bool send_velocity_command(double v, double w);
+    
+    std::chrono::steady_clock::time_point last_cmd_time_{};
 
     std::shared_ptr<tf2_ros::TransformBroadcaster>
         tf_broadcaster_;
