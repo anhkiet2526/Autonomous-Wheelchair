@@ -1,0 +1,36 @@
+[2.493s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build
+[3.860s] running develop
+[4.150s] Removing /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair-teleop.egg-link (link to .)
+[4.164s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build
+[4.175s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_teleop build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log --install-scripts $base/lib/wheelchair_teleop --single-version-externally-managed install_data --force
+[4.585s] running egg_info
+[4.588s] writing ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/PKG-INFO
+[4.588s] writing dependency_links to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/dependency_links.txt
+[4.588s] writing entry points to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/entry_points.txt
+[4.588s] writing requirements to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/requires.txt
+[4.588s] writing top-level names to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/top_level.txt
+[4.594s] reading manifest file '../../build/wheelchair_teleop/wheelchair_teleop.egg-info/SOURCES.txt'
+[5.013s] writing manifest file '../../build/wheelchair_teleop/wheelchair_teleop.egg-info/SOURCES.txt'
+[5.014s] running build
+[5.017s] running build_py
+[5.018s] creating /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build
+[5.019s] creating /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build/lib
+[5.019s] creating /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build/lib/wheelchair_teleop
+[5.019s] copying wheelchair_teleop/__init__.py -> /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build/lib/wheelchair_teleop
+[5.020s] copying wheelchair_teleop/wheelchair_gui.py -> /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build/lib/wheelchair_teleop
+[5.256s] running install
+[5.257s] running install_lib
+[5.264s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop
+[5.268s] copying /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build/lib/wheelchair_teleop/__init__.py -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop
+[5.271s] copying /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build/lib/wheelchair_teleop/wheelchair_gui.py -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop
+[5.274s] byte-compiling /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop/__init__.py to __init__.cpython-310.pyc
+[5.276s] byte-compiling /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop/wheelchair_gui.py to wheelchair_gui.cpython-310.pyc
+[5.279s] running install_data
+[5.281s] copying resource/wheelchair_teleop -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/ament_index/resource_index/packages
+[5.298s] copying package.xml -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop
+[5.305s] running install_egg_info
+[5.313s] Copying ../../build/wheelchair_teleop/wheelchair_teleop.egg-info to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop-0.0.0-py3.10.egg-info
+[5.316s] running install_scripts
+[5.364s] Installing wheelchair_gui script to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/wheelchair_teleop
+[5.371s] writing list of installed files to '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log'
+[5.423s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_teleop build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log --install-scripts $base/lib/wheelchair_teleop --single-version-externally-managed install_data --force
