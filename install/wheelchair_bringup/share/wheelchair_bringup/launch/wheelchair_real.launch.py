@@ -75,7 +75,7 @@ def generate_launch_description():
                     'scan_height': 60,
                     'scan_time': 1.0 / 15.0,
                     'range_min': 0.3,
-                    'range_max': 3.0,
+                    'range_max': 5,
                 }],
                 output='screen',
             ),
