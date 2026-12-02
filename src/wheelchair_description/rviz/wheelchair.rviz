@@ -152,6 +152,10 @@ Visualization Manager:
           Value: false
         base_link:
           Value: true
+        camera_depth_frame:
+          Value: true
+        camera_depth_optical_frame:
+          Value: true
         camera_link:
           Value: true
         imu_link:
@@ -162,6 +166,8 @@ Visualization Manager:
           Value: false
         left_caster_wheel:
           Value: false
+        map:
+          Value: true
         odom:
           Value: false
         right_armrest:
@@ -178,27 +184,30 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        odom:
-          base_footprint:
-            base_link:
-              backrest_link:
-                {}
-              camera_link:
-                {}
-              imu_link:
-                {}
-              left_armrest:
-                {}
-              left_caster_fork:
-                left_caster_wheel:
+        map:
+          odom:
+            base_footprint:
+              base_link:
+                backrest_link:
                   {}
-              right_armrest:
-                {}
-              right_caster_fork:
-                right_caster_wheel:
+                camera_link:
+                  camera_depth_frame:
+                    camera_depth_optical_frame:
+                      {}
+                imu_link:
                   {}
-              seat_link:
-                {}
+                left_armrest:
+                  {}
+                left_caster_fork:
+                  left_caster_wheel:
+                    {}
+                right_armrest:
+                  {}
+                right_caster_fork:
+                  right_caster_wheel:
+                    {}
+                seat_link:
+                  {}
       Update Interval: 0
       Value: true
     - Alpha: 1

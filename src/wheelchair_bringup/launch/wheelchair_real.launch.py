@@ -72,9 +72,9 @@ def generate_launch_description():
                 ],
                 parameters=[{
                     'output_frame': 'camera_depth_frame',
-                    'scan_height': 5,
+                    'scan_height': 60,
                     'scan_time': 1.0 / 15.0,
-                    'range_min': 0.45,
+                    'range_min': 0.3,
                     'range_max': 3.0,
                 }],
                 output='screen',

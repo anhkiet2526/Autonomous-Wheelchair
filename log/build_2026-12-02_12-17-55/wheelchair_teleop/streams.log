@@ -1,0 +1,21 @@
+[2.721s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_teleop build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log --install-scripts $base/lib/wheelchair_teleop --single-version-externally-managed install_data
+[3.184s] running egg_info
+[3.184s] writing ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/PKG-INFO
+[3.184s] writing dependency_links to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/dependency_links.txt
+[3.185s] writing entry points to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/entry_points.txt
+[3.185s] writing requirements to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/requires.txt
+[3.185s] writing top-level names to ../../build/wheelchair_teleop/wheelchair_teleop.egg-info/top_level.txt
+[3.185s] reading manifest file '../../build/wheelchair_teleop/wheelchair_teleop.egg-info/SOURCES.txt'
+[3.482s] writing manifest file '../../build/wheelchair_teleop/wheelchair_teleop.egg-info/SOURCES.txt'
+[3.483s] running build
+[3.483s] running build_py
+[3.483s] running install
+[3.484s] running install_lib
+[3.491s] running install_data
+[3.492s] running install_egg_info
+[3.496s] removing '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop-0.0.0-py3.10.egg-info' (and everything under it)
+[3.500s] Copying ../../build/wheelchair_teleop/wheelchair_teleop.egg-info to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages/wheelchair_teleop-0.0.0-py3.10.egg-info
+[3.503s] running install_scripts
+[3.638s] Installing wheelchair_gui script to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/wheelchair_teleop
+[3.638s] writing list of installed files to '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log'
+[3.717s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_teleop build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log --install-scripts $base/lib/wheelchair_teleop --single-version-externally-managed install_data
