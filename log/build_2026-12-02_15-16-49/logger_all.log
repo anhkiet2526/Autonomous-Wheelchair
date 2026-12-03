@@ -1,0 +1,365 @@
+[0.760s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.760s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=3, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7e7de9fef520>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7e7de9fef070>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7e7de9fef070>>, mixin_verb=('build',))
+[1.543s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[1.544s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[1.544s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[1.544s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[1.544s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[1.544s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[1.544s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/anhkiet/Autonomous-Wheelchair'
+[1.545s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[1.545s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[1.545s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[1.546s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[1.546s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[1.546s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[1.546s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[1.546s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[1.546s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[1.606s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[1.606s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[1.606s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[1.606s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[1.606s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[1.607s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[1.607s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[1.607s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[1.608s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[1.608s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[1.608s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[1.609s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extensions ['ignore', 'ignore_ament_install']
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extension 'ignore'
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extension 'ignore_ament_install'
+[1.610s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extensions ['colcon_pkg']
+[1.611s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extension 'colcon_pkg'
+[1.611s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extensions ['colcon_meta']
+[1.611s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extension 'colcon_meta'
+[1.611s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extensions ['ros']
+[1.611s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_bringup) by extension 'ros'
+[1.624s] DEBUG:colcon.colcon_core.package_identification:Package 'src/wheelchair_bringup' with type 'ros.ament_python' and name 'wheelchair_bringup'
+[1.624s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extensions ['ignore', 'ignore_ament_install']
+[1.624s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extension 'ignore'
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extension 'ignore_ament_install'
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extensions ['colcon_pkg']
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extension 'colcon_pkg'
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extensions ['colcon_meta']
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extension 'colcon_meta'
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extensions ['ros']
+[1.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_description) by extension 'ros'
+[1.627s] DEBUG:colcon.colcon_core.package_identification:Package 'src/wheelchair_description' with type 'ros.ament_cmake' and name 'wheelchair_description'
+[1.627s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extensions ['ignore', 'ignore_ament_install']
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extension 'ignore'
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extension 'ignore_ament_install'
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extensions ['colcon_pkg']
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extension 'colcon_pkg'
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extensions ['colcon_meta']
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extension 'colcon_meta'
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extensions ['ros']
+[1.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_hardware) by extension 'ros'
+[1.631s] DEBUG:colcon.colcon_core.package_identification:Package 'src/wheelchair_hardware' with type 'ros.ament_cmake' and name 'wheelchair_hardware'
+[1.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extensions ['ignore', 'ignore_ament_install']
+[1.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extension 'ignore'
+[1.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extension 'ignore_ament_install'
+[1.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extensions ['colcon_pkg']
+[1.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extension 'colcon_pkg'
+[1.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extensions ['colcon_meta']
+[1.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extension 'colcon_meta'
+[1.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extensions ['ros']
+[1.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_path_tools) by extension 'ros'
+[1.634s] DEBUG:colcon.colcon_core.package_identification:Package 'src/wheelchair_path_tools' with type 'ros.ament_python' and name 'wheelchair_path_tools'
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extensions ['ignore', 'ignore_ament_install']
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extension 'ignore'
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extension 'ignore_ament_install'
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extensions ['colcon_pkg']
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extension 'colcon_pkg'
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extensions ['colcon_meta']
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extension 'colcon_meta'
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extensions ['ros']
+[1.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/wheelchair_teleop) by extension 'ros'
+[1.638s] DEBUG:colcon.colcon_core.package_identification:Package 'src/wheelchair_teleop' with type 'ros.ament_python' and name 'wheelchair_teleop'
+[1.638s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[1.639s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[1.639s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[1.639s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[1.639s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[1.773s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[1.785s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 5 installed packages in /home/anhkiet/Autonomous-Wheelchair/install
+[1.787s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/anhkiet/ros_ws/install
+[1.792s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 390 installed packages in /opt/ros/humble
+[1.796s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[2.023s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'cmake_args' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'cmake_target' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'cmake_clean_cache' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'cmake_clean_first' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'cmake_force_configure' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'ament_cmake_args' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'catkin_cmake_args' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.024s] DEBUG:colcon.colcon_core.verb:Building package 'wheelchair_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description', 'merge_install': False, 'path': '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description', 'symlink_install': False, 'test_result_base': None}
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'cmake_args' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'cmake_target' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'cmake_clean_cache' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'cmake_clean_first' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'cmake_force_configure' from command line to 'False'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'ament_cmake_args' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'catkin_cmake_args' from command line to 'None'
+[2.024s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_hardware' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.025s] DEBUG:colcon.colcon_core.verb:Building package 'wheelchair_hardware' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware', 'merge_install': False, 'path': '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_hardware', 'symlink_install': False, 'test_result_base': None}
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'cmake_args' from command line to 'None'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'cmake_target' from command line to 'None'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'cmake_clean_cache' from command line to 'False'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'cmake_clean_first' from command line to 'False'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'cmake_force_configure' from command line to 'False'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'ament_cmake_args' from command line to 'None'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'catkin_cmake_args' from command line to 'None'
+[2.025s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_path_tools' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.025s] DEBUG:colcon.colcon_core.verb:Building package 'wheelchair_path_tools' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools', 'merge_install': False, 'path': '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools', 'symlink_install': False, 'test_result_base': None}
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'cmake_args' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'cmake_target' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'cmake_clean_cache' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'cmake_clean_first' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'cmake_force_configure' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'ament_cmake_args' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'catkin_cmake_args' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_teleop' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.026s] DEBUG:colcon.colcon_core.verb:Building package 'wheelchair_teleop' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop', 'merge_install': False, 'path': '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop', 'symlink_install': False, 'test_result_base': None}
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'cmake_args' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'cmake_target' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'cmake_clean_cache' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'cmake_clean_first' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'cmake_force_configure' from command line to 'False'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'ament_cmake_args' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'catkin_cmake_args' from command line to 'None'
+[2.026s] Level 5:colcon.colcon_core.verb:set package 'wheelchair_bringup' build argument 'catkin_skip_building_tests' from command line to 'False'
+[2.026s] DEBUG:colcon.colcon_core.verb:Building package 'wheelchair_bringup' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup', 'merge_install': False, 'path': '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup', 'symlink_install': False, 'test_result_base': None}
+[2.027s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[2.032s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[2.034s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description' with build type 'ament_cmake'
+[2.034s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description'
+[2.046s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[2.047s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.047s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.068s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_hardware' with build type 'ament_cmake'
+[2.068s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_hardware'
+[2.069s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.069s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.105s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools' with build type 'ament_python'
+[2.106s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_path_tools', 'ament_prefix_path')
+[2.107s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/hook/ament_prefix_path.ps1'
+[2.114s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/hook/ament_prefix_path.dsv'
+[2.117s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/hook/ament_prefix_path.sh'
+[2.127s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.127s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.190s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description -- -j3 -l3
+[2.235s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware -- -j3 -l3
+[2.908s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools'
+[2.908s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.908s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.944s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware -- -j3 -l3
+[2.986s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware
+[2.990s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description -- -j3 -l3
+[3.001s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
+[3.050s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_hardware)
+[3.057s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware
+[3.461s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware' for CMake module files
+[3.463s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware' for CMake config files
+[3.465s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_hardware', 'cmake_prefix_path')
+[3.466s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/cmake_prefix_path.ps1'
+[3.467s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/cmake_prefix_path.dsv'
+[3.468s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/cmake_prefix_path.sh'
+[3.472s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib'
+[3.472s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_hardware', 'ld_library_path_lib')
+[3.473s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/ld_library_path_lib.ps1'
+[3.475s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/ld_library_path_lib.dsv'
+[3.476s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/ld_library_path_lib.sh'
+[3.477s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/bin'
+[3.477s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/pkgconfig/wheelchair_hardware.pc'
+[3.478s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/python3.10/site-packages'
+[3.478s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/bin'
+[3.479s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.ps1'
+[3.481s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.dsv'
+[3.483s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.sh'
+[3.485s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.bash'
+[3.487s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.zsh'
+[3.491s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/colcon-core/packages/wheelchair_hardware)
+[3.493s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_hardware)
+[3.494s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware' for CMake module files
+[3.496s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware' for CMake config files
+[3.496s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_hardware', 'cmake_prefix_path')
+[3.496s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/cmake_prefix_path.ps1'
+[3.497s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/cmake_prefix_path.dsv'
+[3.498s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/cmake_prefix_path.sh'
+[3.500s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib'
+[3.500s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_hardware', 'ld_library_path_lib')
+[3.501s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/ld_library_path_lib.ps1'
+[3.502s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/ld_library_path_lib.dsv'
+[3.504s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/hook/ld_library_path_lib.sh'
+[3.506s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/bin'
+[3.507s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/pkgconfig/wheelchair_hardware.pc'
+[3.507s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/python3.10/site-packages'
+[3.508s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/bin'
+[3.509s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.ps1'
+[3.510s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.dsv'
+[3.512s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.sh'
+[3.513s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.bash'
+[3.515s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.zsh'
+[3.516s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/colcon-core/packages/wheelchair_hardware)
+[3.523s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop' with build type 'ament_python'
+[3.524s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_teleop', 'ament_prefix_path')
+[3.525s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/hook/ament_prefix_path.ps1'
+[3.526s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/hook/ament_prefix_path.dsv'
+[3.527s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/hook/ament_prefix_path.sh'
+[3.530s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[3.530s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[4.226s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop'
+[4.227s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[4.227s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[4.238s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_description)
+[4.240s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description' for CMake module files
+[4.243s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description' for CMake config files
+[4.246s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
+[4.248s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_description', 'cmake_prefix_path')
+[4.249s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/hook/cmake_prefix_path.ps1'
+[4.250s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/hook/cmake_prefix_path.dsv'
+[4.251s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/hook/cmake_prefix_path.sh'
+[4.255s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/bin'
+[4.255s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/lib/pkgconfig/wheelchair_description.pc'
+[4.256s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/lib/python3.10/site-packages'
+[4.256s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/bin'
+[4.257s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.ps1'
+[4.258s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.dsv'
+[4.260s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.sh'
+[4.262s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.bash'
+[4.263s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.zsh'
+[4.264s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/colcon-core/packages/wheelchair_description)
+[4.266s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_description)
+[4.267s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description' for CMake module files
+[4.267s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description' for CMake config files
+[4.267s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_description', 'cmake_prefix_path')
+[4.268s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/hook/cmake_prefix_path.ps1'
+[4.268s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/hook/cmake_prefix_path.dsv'
+[4.269s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/hook/cmake_prefix_path.sh'
+[4.273s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/bin'
+[4.274s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/lib/pkgconfig/wheelchair_description.pc'
+[4.274s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/lib/python3.10/site-packages'
+[4.274s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/bin'
+[4.275s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.ps1'
+[4.277s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.dsv'
+[4.279s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.sh'
+[4.280s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.bash'
+[4.281s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.zsh'
+[4.282s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/colcon-core/packages/wheelchair_description)
+[4.284s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup' with build type 'ament_python'
+[4.285s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_bringup', 'ament_prefix_path')
+[4.285s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/hook/ament_prefix_path.ps1'
+[4.294s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/hook/ament_prefix_path.dsv'
+[4.296s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/hook/ament_prefix_path.sh'
+[4.299s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[4.299s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[4.310s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, sdist, easy_install, develop, check, upload_docs, egg_info, update_catalog, test, register, install, install_egg_info, symlink_data, install_lib, bdist_wheel, extract_messages, build, bdist_rpm, install_headers, bdist_egg, bdist_dumb, upload, build_ext, rotate, saveopts, build_py, clean, dist_info, install_scripts, build_clib, build_scripts, alias, compile_catalog, install_data, setopt, bdist
+[4.385s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_path_tools build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/install.log --install-scripts $base/lib/wheelchair_path_tools --single-version-externally-managed install_data
+[4.812s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup'
+[4.812s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[4.812s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[4.857s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools' for CMake module files
+[4.858s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_path_tools build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/install.log --install-scripts $base/lib/wheelchair_path_tools --single-version-externally-managed install_data
+[4.860s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools' for CMake config files
+[4.868s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib'
+[4.868s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/bin'
+[4.868s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/pkgconfig/wheelchair_path_tools.pc'
+[4.869s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages'
+[4.869s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_path_tools', 'pythonpath')
+[4.870s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/hook/pythonpath.ps1'
+[4.874s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/hook/pythonpath.dsv'
+[4.876s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/hook/pythonpath.sh'
+[4.878s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/bin'
+[4.878s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_path_tools)
+[4.879s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/package.ps1'
+[4.881s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/package.dsv'
+[4.883s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/package.sh'
+[4.884s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/package.bash'
+[4.885s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/wheelchair_path_tools/package.zsh'
+[4.888s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/share/colcon-core/packages/wheelchair_path_tools)
+[5.185s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, sdist, easy_install, develop, check, upload_docs, egg_info, update_catalog, test, register, install, install_egg_info, symlink_data, install_lib, bdist_wheel, extract_messages, build, bdist_rpm, install_headers, bdist_egg, bdist_dumb, upload, build_ext, rotate, saveopts, build_py, clean, dist_info, install_scripts, build_clib, build_scripts, alias, compile_catalog, install_data, setopt, bdist
+[5.204s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_teleop build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log --install-scripts $base/lib/wheelchair_teleop --single-version-externally-managed install_data
+[5.413s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, sdist, easy_install, develop, check, upload_docs, egg_info, update_catalog, test, register, install, install_egg_info, symlink_data, install_lib, bdist_wheel, extract_messages, build, bdist_rpm, install_headers, bdist_egg, bdist_dumb, upload, build_ext, rotate, saveopts, build_py, clean, dist_info, install_scripts, build_clib, build_scripts, alias, compile_catalog, install_data, setopt, bdist
+[5.451s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_bringup build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log --install-scripts $base/lib/wheelchair_bringup --single-version-externally-managed install_data
+[5.707s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop' for CMake module files
+[5.707s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop' for CMake config files
+[5.711s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib'
+[5.711s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/bin'
+[5.712s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/pkgconfig/wheelchair_teleop.pc'
+[5.712s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages'
+[5.712s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_teleop', 'pythonpath')
+[5.712s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/hook/pythonpath.ps1'
+[5.713s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/hook/pythonpath.dsv'
+[5.714s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_teleop' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_teleop build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_teleop/install.log --install-scripts $base/lib/wheelchair_teleop --single-version-externally-managed install_data
+[5.715s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/hook/pythonpath.sh'
+[5.716s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/bin'
+[5.716s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_teleop)
+[5.717s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/package.ps1'
+[5.718s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/package.dsv'
+[5.719s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/package.sh'
+[5.722s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/package.bash'
+[5.724s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/wheelchair_teleop/package.zsh'
+[5.725s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop/share/colcon-core/packages/wheelchair_teleop)
+[5.893s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup' for CMake module files
+[5.894s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_bringup' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_bringup build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_bringup/install.log --install-scripts $base/lib/wheelchair_bringup --single-version-externally-managed install_data
+[5.895s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup' for CMake config files
+[5.897s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib'
+[5.897s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/bin'
+[5.897s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/pkgconfig/wheelchair_bringup.pc'
+[5.898s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/lib/python3.10/site-packages'
+[5.898s] Level 1:colcon.colcon_core.shell:create_environment_hook('wheelchair_bringup', 'pythonpath')
+[5.898s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/hook/pythonpath.ps1'
+[5.900s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/hook/pythonpath.dsv'
+[5.903s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/hook/pythonpath.sh'
+[5.907s] Level 1:colcon.colcon_core.environment:checking '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/bin'
+[5.907s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(wheelchair_bringup)
+[5.908s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/package.ps1'
+[5.911s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/package.dsv'
+[5.912s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/package.sh'
+[5.914s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/package.bash'
+[5.915s] INFO:colcon.colcon_core.shell:Creating package script '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/wheelchair_bringup/package.zsh'
+[5.916s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup/share/colcon-core/packages/wheelchair_bringup)
+[5.917s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[5.919s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[5.919s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[5.919s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[5.967s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[5.968s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[5.968s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[6.140s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[6.141s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anhkiet/Autonomous-Wheelchair/install/local_setup.ps1'
+[6.144s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/anhkiet/Autonomous-Wheelchair/install/_local_setup_util_ps1.py'
+[6.147s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anhkiet/Autonomous-Wheelchair/install/setup.ps1'
+[6.150s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anhkiet/Autonomous-Wheelchair/install/local_setup.sh'
+[6.155s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/anhkiet/Autonomous-Wheelchair/install/_local_setup_util_sh.py'
+[6.159s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anhkiet/Autonomous-Wheelchair/install/setup.sh'
+[6.163s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anhkiet/Autonomous-Wheelchair/install/local_setup.bash'
+[6.164s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anhkiet/Autonomous-Wheelchair/install/setup.bash'
+[6.167s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/anhkiet/Autonomous-Wheelchair/install/local_setup.zsh'
+[6.168s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/anhkiet/Autonomous-Wheelchair/install/setup.zsh'

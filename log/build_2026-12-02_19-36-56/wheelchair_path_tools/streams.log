@@ -1,0 +1,21 @@
+[2.588s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_path_tools build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/install.log --install-scripts $base/lib/wheelchair_path_tools --single-version-externally-managed install_data
+[2.871s] running egg_info
+[2.872s] writing ../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/PKG-INFO
+[2.873s] writing dependency_links to ../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/dependency_links.txt
+[2.875s] writing entry points to ../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/entry_points.txt
+[2.876s] writing requirements to ../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/requires.txt
+[2.877s] writing top-level names to ../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/top_level.txt
+[2.884s] reading manifest file '../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/SOURCES.txt'
+[2.884s] writing manifest file '../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info/SOURCES.txt'
+[2.885s] running build
+[2.885s] running build_py
+[2.886s] running install
+[2.887s] running install_lib
+[2.888s] running install_data
+[2.889s] running install_egg_info
+[2.891s] removing '/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages/wheelchair_path_tools-0.0.0-py3.10.egg-info' (and everything under it)
+[2.907s] Copying ../../build/wheelchair_path_tools/wheelchair_path_tools.egg-info to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages/wheelchair_path_tools-0.0.0-py3.10.egg-info
+[2.922s] running install_scripts
+[2.955s] Installing odom_to_path script to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/wheelchair_path_tools
+[2.956s] writing list of installed files to '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/install.log'
+[3.007s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_path_tools' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_path_tools build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_path_tools/install.log --install-scripts $base/lib/wheelchair_path_tools --single-version-externally-managed install_data

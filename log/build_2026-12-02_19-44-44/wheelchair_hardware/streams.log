@@ -1,0 +1,28 @@
+[0.098s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware -- -j3 -l3
+[0.248s] [100%] Built target wheelchair_system
+[0.512s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware -- -j3 -l3
+[0.512s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware
+[0.532s] -- Install configuration: ""
+[0.532s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/wheelchair_hardware.xml
+[0.532s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/lib/libwheelchair_system.so
+[0.532s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/include
+[0.532s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/include/wheelchair_hardware
+[0.532s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/include/wheelchair_hardware/wheelchair_system.hpp
+[0.538s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/wheelchair_hardware.xml
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/package_run_dependencies/wheelchair_hardware
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/parent_prefix_path/wheelchair_hardware
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/ament_prefix_path.sh
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/ament_prefix_path.dsv
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/path.sh
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/environment/path.dsv
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.bash
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.sh
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.zsh
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/local_setup.dsv
+[0.549s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.dsv
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/packages/wheelchair_hardware
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/wheelchair_hardware
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/cmake/wheelchair_hardwareConfig.cmake
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/cmake/wheelchair_hardwareConfig-version.cmake
+[0.549s] -- Up-to-date: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_hardware/share/wheelchair_hardware/package.xml
+[0.551s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_teleop:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_path_tools:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_bringup:/home/anhkiet/ros_ws/install/my_python_pkg:/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware
