@@ -26,3 +26,9 @@ ros2 run tf2_ros tf2_echo odom base_footprint
 RViz2 mở cùng launch và dùng Fixed Frame odom. Đóng Serial Monitor trước
 khi chạy launch để plugin đọc được cổng.
 dfdfdfff
+source /opt/ros/humble/setup.bash
+
+ros2 launch slam_toolbox online_async_launch.py \
+  slam_params_file:="$HOME/Autonomous-Wheelchair/config/wheelchair_slam.yaml" \
+  use_sim_time:=false
+  
