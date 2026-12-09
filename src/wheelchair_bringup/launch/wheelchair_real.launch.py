@@ -84,10 +84,10 @@ def generate_launch_description():
         ],
         parameters=[{
             'output_frame': 'camera_depth_frame',
-            'scan_height': 100,
+            'scan_height': 150,
             'scan_time': 0.0333,
             'range_min': 0.3,
-            'range_max': 4.0,
+            'range_max': 7.0,
         }],
     )
 
@@ -129,24 +129,21 @@ def generate_launch_description():
 
             'database_path': LaunchConfiguration('database_path'),
 
-            'args': (
-    		'--Rtabmap/DetectionRate 2 '
-    		'--Rtabmap/LoopThr 0.11 '
-    		'--RGBD/NeighborLinkRefining true '
-    		'--Mem/IncrementalMemory true '
-    		'--RGBD/CreateOccupancyGrid true '
-    		'--Reg/Strategy 2 '
-    		'--Reg/Force3DoF true '
-    		'--Grid/Sensor 0 '
-    		'--Grid/CellSize 0.05 '
-    		'--Grid/RangeMin 0.3 '
-    		'--Grid/RangeMax 4.0 '
-    		'--Grid/FromDepth false '
+           
+	    'args': (
+                '--Rtabmap/DetectionRate 2 '
+                '--Rtabmap/LoopThr 0.11 '
+                '--RGBD/NeighborLinkRefining true '
+                '--Mem/IncrementalMemory true '
+                '--RGBD/CreateOccupancyGrid true '
+                '--Reg/Strategy 0 '
+                '--Grid/Sensor 0 '
+                '--Grid/FromDepth false '
                 '--Grid/RayTracing true '
                 '--Grid/3D false '
                 '--Grid/NoiseFilteringRadius 0 '
                 '--Grid/MinClusterSize 10'
-	   ), 
+            ),
         }.items(),
     )
 
