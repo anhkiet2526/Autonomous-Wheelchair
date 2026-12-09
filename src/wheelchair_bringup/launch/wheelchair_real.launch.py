@@ -87,7 +87,7 @@ def generate_launch_description():
             'scan_height': 150,
             'scan_time': 0.0333,
             'range_min': 0.3,
-            'range_max': 7.0,
+            'range_max': 5.0,
         }],
     )
 
