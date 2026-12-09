@@ -42,3 +42,16 @@ source install/setup.bash
 ros2 launch wheelchair_bringup wheelchair_real.launch.py \
   mapping:=true \
   database_path:=/home/anhkiet/.ros/wheelchair_rtabmap_scan_test.db
+
+
+mkdir -p "$HOME/Autonomous-Wheelchair/maps"
+xdg-open "$HOME/Autonomous-Wheelchair/maps"
+
+source /opt/ros/humble/setup.bash
+ros2 run nav2_map_server map_server --ros-args \
+  -p yaml_filename:="$HOME/Autonomous-Wheelchair/maps/map_walls.yaml"
+
+  source /opt/ros/humble/setup.bash
+ros2 lifecycle set /map_server configure && \
+ros2 lifecycle set /map_server activate && \
+rviz2
