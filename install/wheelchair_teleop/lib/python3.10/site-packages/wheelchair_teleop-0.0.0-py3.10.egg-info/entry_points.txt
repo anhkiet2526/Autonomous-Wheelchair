@@ -1,3 +1,0 @@
-[console_scripts]
-wheelchair_gui = wheelchair_teleop.wheelchair_gui:main
-

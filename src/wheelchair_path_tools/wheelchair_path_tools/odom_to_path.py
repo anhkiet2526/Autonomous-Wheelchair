@@ -32,7 +32,6 @@ class OdomToPath(Node):
         self.get_logger().info('Odom to Path started')
 
     def odom_callback(self, msg):
-
         x = msg.pose.pose.position.x
         y = msg.pose.pose.position.y
 
@@ -41,8 +40,10 @@ class OdomToPath(Node):
         if self.last_x is None:
             add_point = True
         else:
-            distance = ((x - self.last_x)**2 +
-                        (y - self.last_y)**2)**0.5
+            distance = (
+                (x - self.last_x) ** 2 +
+                (y - self.last_y) ** 2
+            ) ** 0.5
 
             if distance >= 0.01:
                 add_point = True
@@ -75,9 +76,9 @@ def main(args=None):
         rclpy.spin(node)
     except KeyboardInterrupt:
         pass
-
-    node.destroy_node()
-    rclpy.shutdown()
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
 
 
 if __name__ == '__main__':

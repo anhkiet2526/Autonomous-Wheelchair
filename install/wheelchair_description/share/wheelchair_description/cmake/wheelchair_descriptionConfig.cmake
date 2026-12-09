@@ -1,1 +1,0 @@
-/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description/ament_cmake_core/wheelchair_descriptionConfig.cmake

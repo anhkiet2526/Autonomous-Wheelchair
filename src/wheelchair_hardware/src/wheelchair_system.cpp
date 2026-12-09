@@ -364,6 +364,7 @@ void WheelchairSystem::publish_imu(const rclcpp::Time & time)
 // ======================================================
 // PUBLISH ODOM + TF
 // ======================================================
+
 void WheelchairSystem::publish_odom(const rclcpp::Time & time)
 {
     if (!odom_publisher_ || !tf_broadcaster_)
@@ -398,10 +399,16 @@ void WheelchairSystem::publish_odom(const rclcpp::Time & time)
     odom.pose.pose.orientation.z = qz;
     odom.pose.pose.orientation.w = qw;
 
-    // Covariance ban đầu
-    odom.pose.covariance[0] = 0.01;
-    odom.pose.covariance[7] = 0.01;
-    odom.pose.covariance[35] = 0.02;
+    // Covariance của x, y, yaw
+    odom.pose.covariance[0] = 0.01;   // x
+    odom.pose.covariance[7] = 0.01;   // y
+    odom.pose.covariance[35] = 0.02;  // yaw
+
+    // Z, roll, pitch không được ước lượng trong odometry 2D.
+    // Đặt covariance hữu hạn thay vì 0 để RTAB-Map không tạo information = inf.
+    odom.pose.covariance[14] = 1.0;  // z
+    odom.pose.covariance[21] = 1.0;  // roll
+    odom.pose.covariance[28] = 1.0;  // pitch
 
     odom_publisher_->publish(odom);
 
