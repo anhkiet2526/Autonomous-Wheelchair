@@ -32,3 +32,13 @@ ros2 launch slam_toolbox online_async_launch.py \
   slam_params_file:="$HOME/Autonomous-Wheelchair/config/wheelchair_slam.yaml" \
   use_sim_time:=false
   
+  
+  cd ~/Autonomous-Wheelchair
+source /opt/ros/humble/setup.bash
+
+colcon build --symlink-install --packages-select wheelchair_bringup
+source install/setup.bash
+
+ros2 launch wheelchair_bringup wheelchair_real.launch.py \
+  mapping:=true \
+  database_path:=/home/anhkiet/.ros/wheelchair_rtabmap_scan_test.db
