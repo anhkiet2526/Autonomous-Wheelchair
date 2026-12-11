@@ -41,17 +41,47 @@ source install/setup.bash
 
 ros2 launch wheelchair_bringup wheelchair_real.launch.py \
   mapping:=true \
-  database_path:=/home/anhkiet/.ros/wheelchair_rtabmap_scan_test.db
+  database_path:=/home/anhkiet/.ros/map_c_resume_20261210_175122.db
+  
+  
+  
+  
+  ros2 launch wheelchair_bringup wheelchair_real.launch.pysource /opt/ros/humble/setup.bash
+cd ~/Autonomous-Wheelchair
 
-
-mkdir -p "$HOME/Autonomous-Wheelchair/maps"
-xdg-open "$HOME/Autonomous-Wheelchair/maps"
-
-source /opt/ros/humble/setup.bash
-ros2 run nav2_map_server map_server --ros-args \
-  -p yaml_filename:="$HOME/Autonomous-Wheelchair/maps/map_walls.yaml"
-
+ros2 launch nav2_bringup bringup_launch.py \
+  slam:=False \
+  use_sim_time:=False \
+  autostart:=True \
+  map:="$PWD/maps/map_site_c.yaml" \
+  params_file:="$PWD/config/nav2_params.yaml"
+  
+  
   source /opt/ros/humble/setup.bash
-ros2 lifecycle set /map_server configure && \
-ros2 lifecycle set /map_server activate && \
-rviz2
+
+
+
+
+ros2 topic echo /clicked_point --once
+
+
+ros2 action send_goal /compute_path_to_pose nav2_msgs/action/ComputePathToPose \
+  '{goal: {header: {frame_id: map}, pose: {position: {x: 14.025985717773438, y: -1.821626901626587}, orientation: {w: 1.0}}}, planner_id: GridBased, use_start: false}'
+  
+  
+  
+  
+      'args': (
+                '--Rtabmap/DetectionRate 2 '
+                '--Rtabmap/LoopThr 0.11 '
+                '--RGBD/NeighborLinkRefining true '
+                '--Mem/IncrementalMemory true '
+                '--RGBD/CreateOccupancyGrid true '
+                '--Reg/Strategy 0 '
+                '--Grid/Sensor 0 '
+                '--Grid/FromDepth false '
+                '--Grid/RayTracing true '
+                '--Grid/3D false '
+                '--Grid/NoiseFilteringRadius 0 '
+                '--Grid/MinClusterSize 10'
+            ),

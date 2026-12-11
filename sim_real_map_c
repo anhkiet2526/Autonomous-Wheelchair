@@ -1,0 +1,31 @@
+1. 
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+ros2 launch wheelchair_bringup wheelchair_real.launch.py mapping:=false
+2.
+cd ~/Autonomous-Wheelchair
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+
+ros2 launch nav2_bringup localization_launch.py \
+  use_sim_time:=False \
+  autostart:=True \
+  map:="$PWD/maps/map_site_c.yaml" \
+  params_file:="$PWD/config/nav2_params.yaml"
+
+3. 
+source /opt/ros/humble/setup.bash
+
+ros2 lifecycle get /amcl
+ros2 topic info /scan -v
+ros2 run tf2_ros tf2_echo map base_footprint
+4.
+cd ~/Autonomous-Wheelchair
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+
+ros2 launch nav2_bringup navigation_launch.py \
+  use_sim_time:=False \
+  autostart:=True \
+  params_file:="$PWD/config/nav2_params.yaml"

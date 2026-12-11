@@ -71,6 +71,8 @@ private:
     double odom_x_ = 0.0;
     double odom_y_ = 0.0;
     double odom_yaw_ = 0.0;
+    double odom_vx_ = 0.0;
+    double odom_wz_ = 0.0;
 
     std::string rx_buffer_;
 

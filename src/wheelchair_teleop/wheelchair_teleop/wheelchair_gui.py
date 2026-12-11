@@ -4,12 +4,15 @@ import rclpy
 from geometry_msgs.msg import Twist
 
 
+PUBLISH_PERIOD_MS = 50
+
+
 def main():
     root = tk.Tk()
-    root.title("Điều khiển xe lăn xG26")
+    root.title("Test PID và ramp-up xG26")
 
     rclpy.init()
-    node = rclpy.create_node("wheelchair_gui")
+    node = rclpy.create_node("wheelchair_pid_gui")
     publisher = node.create_publisher(Twist, "/cmd_vel", 1)
 
     command = Twist()
@@ -29,14 +32,19 @@ def main():
         if not rclpy.ok():
             root.destroy()
             return
+
         publisher.publish(command)
-        root.after(50, publish_periodically)
+        root.after(PUBLISH_PERIOD_MS, publish_periodically)
+
+    def close():
+        stop()
+        root.destroy()
 
     directions = (
-        ("Tiến", 0.10, 0.00, 0, 1),
+        ("Tiến", 0.30, 0.00, 0, 1),
         ("Trái", 0.00, 0.30, 1, 0),
         ("Phải", 0.00, -0.30, 1, 2),
-        ("Lùi", -0.10, 0.00, 2, 1),
+        ("Lùi", -0.30, 0.00, 2, 1),
     )
 
     for label, v, w, row, column in directions:
@@ -54,10 +62,13 @@ def main():
     tk.Label(root, textvariable=status).grid(
         row=3, column=0, columnspan=3, padx=10, pady=10
     )
+
     root.bind("<Escape>", stop)
+    root.bind("<FocusOut>", stop)
+    root.protocol("WM_DELETE_WINDOW", close)
 
     try:
-        root.after(50, publish_periodically)
+        publish_periodically()
         root.mainloop()
     finally:
         try:

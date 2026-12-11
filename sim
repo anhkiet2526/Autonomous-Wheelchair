@@ -1,0 +1,26 @@
+Load map:
+
+ros2 run nav2_map_server map_server --ros-args \
+  -p yaml_filename:="$HOME/Autonomous-Wheelchair/maps/map_site_c.yaml"
+  
+Activate map:
+
+
+ros2 lifecycle set /map_server configure
+ros2 lifecycle set /map_server activate
+
+
+ros2 run tf2_ros static_transform_publisher \
+  --x 13.866244 --y -4.063189 --z 0 \
+  --roll 0 --pitch 0 --yaw 0 \
+  --frame-id map --child-frame-id odom
+  
+Nav2 :
+ros2 launch nav2_bringup navigation_launch.py \
+  use_sim_time:=False \
+  autostart:=True \
+  params_file:="$HOME/Autonomous-Wheelchair/config/nav2_params.yaml"
+  
+Relay: 
+ros2 run topic_tools relay \
+  /cmd_vel /diff_drive_controller/cmd_vel_unstamped

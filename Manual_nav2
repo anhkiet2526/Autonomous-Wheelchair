@@ -1,0 +1,24 @@
+1.
+
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+ros2 launch wheelchair_bringup wheelchair_real.launch.py mapping:=false
+
+2. Nav2
+
+cd ~/Autonomous-Wheelchair
+ros2 launch nav2_bringup bringup_launch.py \
+  slam:=False \
+  use_sim_time:=False \
+  autostart:=True \
+  map:="$HOME/Autonomous-Wheelchair/maps/map_site_c.yaml" \
+  params_file:="$HOME/Autonomous-Wheelchair/config/nav2_params.yaml"
+  
+3. Test sys have topic scan and cmd_vel 
+
+ros2 topic echo /scan --once
+ros2 topic info /cmd_vel -v
+
+4. 
+- Use 2D Pose Estimate to set initial locate 
+- Use Nav2 Goal to set goal locate 

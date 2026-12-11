@@ -212,6 +212,8 @@ hardware_interface::CallbackReturn WheelchairSystem::on_activate(
     odom_x_ = 0.0;
     odom_y_ = 0.0;
     odom_yaw_ = 0.0;
+    odom_vx_ = 0.0;
+    odom_wz_ = 0.0;
 
     first_read_ = true;
     data_received_ = false;
@@ -260,7 +262,7 @@ bool WheelchairSystem::parse_serial_line(const std::string & line)
         fields.push_back(field);
     }
 
-    if (fields.size() != 4)
+    if (fields.size() != 6)
     {
         return false;
     }
@@ -296,35 +298,40 @@ bool WheelchairSystem::parse_serial_line(const std::string & line)
             return true;
         }
 
-        // ODOM,x,y,yaw
-        if (fields[0] == "ODOM")
-        {
-            std::size_t p1 = 0;
-            std::size_t p2 = 0;
-            std::size_t p3 = 0;
+        // ODOM,x,y,yaw,vx,wz
+        
+	if (fields[0] == "ODOM")
+	{
 
-            double x = std::stod(fields[1], &p1);
-            double y = std::stod(fields[2], &p2);
-            double yaw = std::stod(fields[3], &p3);
 
-            if (p1 != fields[1].size() ||
-                p2 != fields[2].size() ||
-                p3 != fields[3].size() ||
-                !std::isfinite(x) ||
-                !std::isfinite(y) ||
-                !std::isfinite(yaw))
-            {
-                return false;
-            }
-
-            odom_x_ = x;
-            odom_y_ = y;
-            odom_yaw_ = yaw;
-
-            odom_received_ = true;
-
-            return true;
-        }
+    	   std::size_t p1 = 0;
+    	   std::size_t p2 = 0;
+    	   std::size_t p3 = 0;
+    	   std::size_t p4 = 0;
+    	   std::size_t p5 = 0;
+    	   const double x = std::stod(fields[1], &p1);
+    	   const double y = std::stod(fields[2], &p2);
+    	   const double yaw = std::stod(fields[3], &p3);
+    	   const double vx = std::stod(fields[4], &p4);
+    	   const double wz = std::stod(fields[5], &p5);
+    	   
+    	   if (p1 != fields[1].size() || p2 != fields[2].size() || p3 != fields[3].size() || p4 != fields[4].size() ||
+               p5 != fields[5].size() || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(yaw) || !std::isfinite(vx) ||
+               !std::isfinite(wz))
+               
+           {
+           	return false;
+           }
+           
+           odom_x_ = x;
+           odom_y_ = y;
+           odom_yaw_ = yaw;
+           odom_vx_ = vx;
+           odom_wz_ = wz;
+           odom_received_ = true;
+           return true;
+        }      
+       
     }
     catch (const std::exception &)
     {
@@ -355,6 +362,7 @@ void WheelchairSystem::publish_imu(const rclcpp::Time & time)
     msg.angular_velocity.x = 0.0;
     msg.angular_velocity.y = 0.0;
     msg.angular_velocity.z = gz_;
+
 
     msg.linear_acceleration_covariance[0] = -1.0;
 
@@ -409,7 +417,8 @@ void WheelchairSystem::publish_odom(const rclcpp::Time & time)
     odom.pose.covariance[14] = 1.0;  // z
     odom.pose.covariance[21] = 1.0;  // roll
     odom.pose.covariance[28] = 1.0;  // pitch
-
+    odom.twist.twist.linear.x = odom_vx_;
+    odom.twist.twist.angular.z = odom_wz_;
     odom_publisher_->publish(odom);
 
     // =========================================
@@ -607,7 +616,7 @@ bool WheelchairSystem::send_velocity_command(double v, double w)
     const ssize_t written = ::write(serial_fd_, frame.data(), frame.size());
 
     if (written == static_cast<ssize_t>(frame.size()))
-    {
+    {	
         return true;
     }
 

@@ -1,0 +1,56 @@
+1.
+ros2 launch wheelchair_bringup wheelchair_real.launch.py mapping:=false
+
+2.
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+DB="$HOME/.ros/map_c.db"
+DB_TEST="$(mktemp -d)/map_c.db"
+
+cp -- "$DB" "$DB_TEST" &&
+ros2 launch rtabmap_launch rtabmap.launch.py \
+  database_path:="$DB_TEST" \
+  localization:=true \
+  use_sim_time:=false \
+  frame_id:=base_footprint \
+  odom_topic:=/odom \
+  visual_odometry:=false \
+  rgb_topic:=/camera/camera/color/image_raw \
+  depth_topic:=/camera/camera/aligned_depth_to_color/image_raw \
+  camera_info_topic:=/camera/camera/color/camera_info \
+  rgbd_sync:=true \
+  approx_rgbd_sync:=true \
+  approx_sync:=true \
+  subscribe_scan:=false \
+  args:="--Reg/Strategy 0" \
+  publish_tf_map:=true \
+  map_topic:=/map \
+  rtabmap_viz:=false \
+  rviz:=false
+  
+2.1
+
+source /opt/ros/humble/setup.bash
+
+ros2 service call /rtabmap/publish_map rtabmap_msgs/srv/PublishMap \
+  "{global_map: true, optimized: true, graph_only: false}"
+
+3.
+source /opt/ros/humble/setup.bash
+ros2 topic echo /scan --once --field header
+ros2 run tf2_ros tf2_echo map base_footprint
+
+Trong RViz đặt Fixed Frame = map, Map Topic = /map và Durability Policy = Transient Local. Hướng D435 về cảnh đã quét. Kiểm tra xe trong RViz khớp cả vị trí lẫn hướng với xe thật trước khi gửi goal. TF có giá trị chỉ xác nhận hai frame đã nối được.
+
+4.
+
+cd ~/Autonomous-Wheelchair
+source /opt/ros/humble/setup.bash
+source install/local_setup.bash
+
+ros2 launch nav2_bringup navigation_launch.py \
+  use_sim_time:=false \
+  autostart:=true \
+  params_file:="$PWD/config/nav2_params.yaml"
+Khi costmap đã hiện và xe định vị đúng, thử Nav2 Goal ở một điểm gần, trống, với tốc độ thấp và không có người ngồi.

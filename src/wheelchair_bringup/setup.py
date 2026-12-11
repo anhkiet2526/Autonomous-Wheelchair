@@ -14,6 +14,9 @@ setup(
     ('share/' + package_name, ['package.xml']),
     (os.path.join('share', package_name, 'launch'),
         glob('launch/*.launch.py')),
+	 (os.path.join('share', package_name, 'config'),
+   	 glob('config/*.yaml')),
+
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -21,6 +24,7 @@ setup(
     maintainer_email='phuocthien2622005@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
+
     extras_require={
         'test': [
             'pytest',

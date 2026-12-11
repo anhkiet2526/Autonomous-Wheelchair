@@ -1,0 +1,46 @@
+1. Load map
+source /opt/ros/humble/setup.bash
+
+DB="$HOME/.ros/map_c.db"
+DB_TEST="$(mktemp -d)/map_test.db"
+
+cp -- "$DB" "$DB_TEST" &&
+ros2 run rtabmap_slam rtabmap --ros-args \
+  -p database_path:="$DB_TEST" \
+  -p 'Mem/IncrementalMemory:="false"' \
+  -p subscribe_depth:=false \
+  -p subscribe_rgb:=false \
+  -p publish_tf:=false
+  
+  
+2. Run sim and Rviz
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+ros2 launch wheelchair_bringup wheelchair_sim.launch.py
+
+3. Run map and set locate object 
+source /opt/ros/humble/setup.bash
+
+ros2 service call /rtabmap/publish_map rtabmap_msgs/srv/PublishMap \
+  "{global_map: true, optimized: true, graph_only: false}"
+
+ros2 run tf2_ros static_transform_publisher \
+  --x 10.930393 --y -4.078011 --z 0 \
+  --roll 0 --pitch 0 --yaw 0 \
+  --frame-id map --child-frame-id odom
+  
+ 2. Turn on nav2
+ source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+ros2 launch nav2_bringup navigation_launch.py \
+  use_sim_time:=false \
+  autostart:=true \
+  params_file:="$HOME/Autonomous-Wheelchair/config/nav2_params.yaml"
+  
+3. Connect cmd_vel in sim 
+source /opt/ros/humble/setup.bash
+
+ros2 run topic_tools relay \
+  /cmd_vel /diff_drive_controller/cmd_vel_unstamped
