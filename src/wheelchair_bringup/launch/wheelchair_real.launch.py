@@ -47,7 +47,7 @@ def generate_launch_description():
         / 'src'
         / 'wheelchair_description'
         / 'rviz'
-        / 'sim.rviz'
+        / 'wheelchair.rviz'
     )
 
     # D435: RGB + depth, đồng bộ ở 424x240 @ 30 Hz.
@@ -64,8 +64,8 @@ def generate_launch_description():
             'enable_color': 'true',
             'enable_infra1': 'false',
             'enable_infra2': 'false',
-            'depth_module.depth_profile': '424x240x15',
-            'rgb_camera.color_profile': '424x240x15',
+            'depth_module.depth_profile': '424x240x30',
+            'rgb_camera.color_profile': '424x240x30',
             'enable_sync': 'true',
             'align_depth.enable': 'true',
             'publish_tf': 'true',
@@ -85,7 +85,7 @@ def generate_launch_description():
         parameters=[{
             'output_frame': 'camera_depth_frame',
             'scan_height': 150,
-            'scan_time': 0.0667,
+            'scan_time': 0.0333,
             'range_min': 0.3,
             'range_max': 5.0,
         }],
