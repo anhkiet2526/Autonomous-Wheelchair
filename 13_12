@@ -1,9 +1,12 @@
 1.
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
 ros2 launch wheelchair_bringup wheelchair_real.launch.py mapping:=false
 
 2.
 source /opt/ros/humble/setup.bash
 source ~/Autonomous-Wheelchair/install/local_setup.bash
+ros2 launch wheelchair_bringup wheelchair_real.launch.py mapping:=false
 
 DB="$HOME/.ros/map_c.db"
 DB_TEST="$(mktemp -d)/map_c.db"

@@ -65,6 +65,15 @@ def generate_launch_description():
         ],
         output='screen',
     )
+    cmd_vel_relay = Node(
+    package='topic_tools',
+    executable='relay',
+    arguments=[
+        '/cmd_vel',
+        '/diff_drive_controller/cmd_vel_unstamped',
+    ],
+    output='screen',
+)
     rviz = Node(
     package='rviz2',
     executable='rviz2',
@@ -74,11 +83,15 @@ def generate_launch_description():
     
 
     return LaunchDescription([
-        robot_state_publisher,
-        control_node,
-        TimerAction(
-            period=3.0,
-            actions=[joint_state_spawner, diff_drive_spawner],
-        ),
-        rviz,
-    ])
+    	robot_state_publisher,
+    	control_node,
+    	TimerAction(
+        	period=3.0,
+        	actions=[
+                joint_state_spawner,
+            	diff_drive_spawner,
+        	]	,
+    	),
+    	cmd_vel_relay,
+    	rviz,
+	])

@@ -1,0 +1,58 @@
+1. Load map ( Dat dung file db o thu muc .ros)
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+DB="$HOME/.ros/map_scan_20261215_144701.db"
+DB_TEST="$(mktemp -d)/map_test.db"
+
+cp -- "$DB" "$DB_TEST" &&
+ros2 run rtabmap_slam rtabmap --ros-args \
+  -p database_path:="$DB_TEST" \
+  -p 'Mem/IncrementalMemory:="false"' \
+  -p subscribe_depth:=false \
+  -p subscribe_rgb:=false \
+  -p publish_tf:=false
+  
+  
+2. Run sim and Rviz
+
+source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+ros2 launch wheelchair_bringup wheelchair_nav_sim.launch.py
+
+// Khi ban do hien ra kiem tra terminal khi run launch xem co canh bao mau do k neu co thi chay 
+sudo apt update
+sudo apt install -y \
+  ros-humble-ros2-control \
+  ros-humble-ros2-controllers \
+  ros-humble-diff-drive-controller \
+  ros-humble-joint-state-broadcaster \
+  ros-humble-controller-manager
+// Sau do run lai 2. 
+
+3. Run map and set locate object 
+
+source /opt/ros/humble/setup.bash
+
+ros2 service call /rtabmap/publish_map rtabmap_msgs/srv/PublishMap \
+  "{global_map: true, optimized: true, graph_only: false}"
+// Vao rviz xem map da dc cap nhat chua 
+
+4. Set vi tri ban dau cho xe 
+ros2 run tf2_ros static_transform_publisher \
+  --x 1.281010 --y 0.279857 --z 0 \
+  --roll 0 --pitch 0 --yaw 0 \
+  --frame-id map --child-frame-id odom
+// Thay chiec xe 3D hien len la dung con van mau trang la sai 
+
+5. Turn on nav2
+ source /opt/ros/humble/setup.bash
+source ~/Autonomous-Wheelchair/install/local_setup.bash
+
+ros2 launch nav2_bringup navigation_launch.py \
+  use_sim_time:=false \
+  autostart:=true \
+  params_file:="$HOME/Autonomous-Wheelchair/config/nav2_params.yaml"
+// Tren thanh cong cu chon 2D goal pose de xac nhan diem den cho xe, xe chay den dich va co path den muc tieu la dung
+  

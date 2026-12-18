@@ -64,8 +64,9 @@ def generate_launch_description():
             'enable_color': 'true',
             'enable_infra1': 'false',
             'enable_infra2': 'false',
-            'depth_module.depth_profile': '424x240x30',
-            'rgb_camera.color_profile': '424x240x30',
+            'pointcloud.enable': 'true',
+            'depth_module.depth_profile': '640x480x30',
+            'rgb_camera.color_profile': '640x480x30',
             'enable_sync': 'true',
             'align_depth.enable': 'true',
             'publish_tf': 'true',
@@ -86,8 +87,8 @@ def generate_launch_description():
             'output_frame': 'camera_depth_frame',
             'scan_height': 150,
             'scan_time': 0.0333,
-            'range_min': 0.3,
-            'range_max': 5.0,
+            'range_min': 0.25,
+            'range_max': 3.5,
         }],
     )
 
@@ -141,8 +142,8 @@ def generate_launch_description():
                 '--Grid/FromDepth false '
                 '--Grid/RayTracing true '
                 '--Grid/3D false '
-                '--Grid/NoiseFilteringRadius 0 '
-                '--Grid/MinClusterSize 10'
+                '--Grid/NoiseFilteringRadius 0.10 '
+                '--Grid/MinClusterSize 2'
             ),
             
         }.items(),
