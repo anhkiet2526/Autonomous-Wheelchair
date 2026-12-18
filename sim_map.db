@@ -1,4 +1,8 @@
 1. Load map ( Dat dung file db o thu muc .ros)
+
+Link drive: 
+https://drive.google.com/drive/folders/12Fsi94VF-BHf7NyMeBFTLNjCKQoZ8ASv?usp=sharing
+
 source /opt/ros/humble/setup.bash
 source ~/Autonomous-Wheelchair/install/local_setup.bash
 
