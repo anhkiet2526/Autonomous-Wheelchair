@@ -104,7 +104,14 @@ EXPLORE_CMD = ["ros2", "run", "explore_lite", "explore"]
 MAP_SAVE_DIR = os.path.expanduser("~/maps")
 
 MAPS_DIR = os.path.expanduser("~/wheelchair_maps")   # moi map = 1 thu muc con, co file points.json
+RTABMAP_DATABASES = {
+    "Hanh lang": os.path.expanduser(
+        "~/.ros/map_scan_20261215_144701.db"
+    ),
+
+}
 POINTS_FILE = "points.json"
+
 
 # Camera: doi cho dung ten topic tren xe (xem bang: ros2 topic list | grep image)
 CAMERA_TOPIC = "/camera/color/image_raw/compressed"
