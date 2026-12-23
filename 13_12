@@ -8,9 +8,20 @@ source /opt/ros/humble/setup.bash
 source ~/Autonomous-Wheelchair/install/local_setup.bash
 ros2 launch wheelchair_bringup wheelchair_real.launch.py mapping:=false
 
-DB="$HOME/.ros/map_c.db"
-DB_TEST="$(mktemp -d)/map_c.db"
 
+
+DB="$HOME/.ros/map_scan_20261221_182054.db"
+DB_TEST="$(mktemp -d)/map_scan_20261221_182054.db"
+
+ 
+ 
+DB="$HOME/.ros/map_scan_20261215_144701.db"
+DB_TEST="$(mktemp -d)/map_scan_20261215_144701.db"
+
+
+
+DB="$HOME/.ros/map_scan_20261221_182054.db"
+DB_TEST="$(mktemp -d)/map_scan_20261221_182054.db"
 cp -- "$DB" "$DB_TEST" &&
 ros2 launch rtabmap_launch rtabmap.launch.py \
   database_path:="$DB_TEST" \
@@ -35,8 +46,14 @@ ros2 launch rtabmap_launch rtabmap.launch.py \
 2.1
 
 source /opt/ros/humble/setup.bash
-
+m
 ros2 service call /rtabmap/publish_map rtabmap_msgs/srv/PublishMap \
+  "{global_map: true, optimized: true, graph_only: false}"
+  
+source /opt/ros/humble/setup.bash
+
+ros2 service call /rtabmap/rtabmap/publish_map \
+  rtabmap_msgs/srv/PublishMap \
   "{global_map: true, optimized: true, graph_only: false}"
 
 3.
