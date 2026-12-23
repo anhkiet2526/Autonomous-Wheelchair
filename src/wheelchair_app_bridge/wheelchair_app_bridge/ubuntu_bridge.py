@@ -1,42 +1,5 @@
 #!/usr/bin/env python3
-"""
-Cau noi dien thoai <-> ROS 2 Humble qua Wi-Fi (TCP). Chay tren MAY TINH CUA XE.
 
-Dien thoai -> xe (moi lenh 1 dong chu, ket thuc bang \\n):
-    v,w              dieu khien tay, vi du "0.30,-0.80"  -> /cmd_vel
-    G,x,y,yaw        di toi diem (toa do trong he "map") -> Nav2 (action navigate_to_pose)
-    C                dung het: huy diem den, tat tu kham pha, dung xe
-    E1 / E0          bat / tat tu kham pha (chay explore_lite)
-    M                luu ban do vao thu muc ~/maps   (ban cu, van giu)
-
-  Quan ly map va diem (ban moi; moi map la 1 thu muc trong ~/wheelchair_maps):
-    LM               xin danh sach map            -> khung 5
-    NM,ten           tao map moi (va mo no)
-    OM,ten           mo map (chon map dang dung)  -> khung 6 (cac diem da luu)
-    LP               xin danh sach diem cua map dang mo -> khung 6
-    SP,ten,x,y,yaw   luu diem vao map dang mo (trung ten thi ghi de)
-    DP,ten           xoa diem
-    SM               luu ban do hien tai (map_saver_cli) vao thu muc cua map dang mo
-    RS               tao lai ban do (reset RTAB-Map)
-    CAM1 / CAM0      bat / tat gui anh camera ve dien thoai
-
-Xe -> dien thoai (khung nhi phan: 1 byte loai + 4 byte do dai + noi dung, big-endian):
-    1 = ban do   (int32 w, int32 h, float32 res, float32 origin_x, float32 origin_y, du lieu zlib)
-    2 = vi tri   (float32 x, y, yaw trong he "map")
-    3 = thong bao chu (UTF-8)
-    4 = trang thai (1 byte: bit0 = dang tu kham pha, bit1 = dang di toi diem den)
-    5 = danh sach map  (UTF-8, moi dong 1 ten)
-    6 = cac diem cua map dang mo (UTF-8, moi dong "ten|x|y|yaw", yaw tinh bang rad)
-    7 = anh camera (JPEG)
-
-Chay (khong can sudo):
-    source /opt/ros/humble/setup.bash
-    python3 ubuntu_bridge.py
-
-Can co san tren xe: RTAB-Map (topic /map, TF map->base_link), python3-numpy.
-Muon xem camera: dat CAMERA_TOPIC ben duoi (nen dung topic "/compressed"; topic anh tho can python3-opencv).
-Muon chon diem den: Nav2 dang chay.  Muon tu kham phan: sudo apt install ros-humble-explore-lite
-"""
 
 import json
 import math
