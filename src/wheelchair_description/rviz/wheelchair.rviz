@@ -8,6 +8,7 @@ Panels:
         - /Status1
         - /Map1
         - /Map1/Topic1
+        - /RobotModel1
         - /LaserScan1
         - /Path1
         - /Map2
@@ -132,14 +133,6 @@ Visualization Manager:
           Value: true
         base_link:
           Value: true
-        camera_color_frame:
-          Value: true
-        camera_color_optical_frame:
-          Value: true
-        camera_depth_frame:
-          Value: true
-        camera_depth_optical_frame:
-          Value: true
         camera_link:
           Value: true
         imu_link:
@@ -149,10 +142,6 @@ Visualization Manager:
         left_caster_fork:
           Value: true
         left_caster_wheel:
-          Value: true
-        map:
-          Value: true
-        odom:
           Value: true
         right_armrest:
           Value: true
@@ -168,33 +157,7 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        map:
-          odom:
-            base_footprint:
-              base_link:
-                backrest_link:
-                  {}
-                camera_link:
-                  camera_color_frame:
-                    camera_color_optical_frame:
-                      {}
-                  camera_depth_frame:
-                    camera_depth_optical_frame:
-                      {}
-                imu_link:
-                  {}
-                left_armrest:
-                  {}
-                left_caster_fork:
-                  left_caster_wheel:
-                    {}
-                right_armrest:
-                  {}
-                right_caster_fork:
-                  right_caster_wheel:
-                    {}
-                seat_link:
-                  {}
+        {}
       Update Interval: 0
       Value: true
     - Alpha: 0.699999988079071

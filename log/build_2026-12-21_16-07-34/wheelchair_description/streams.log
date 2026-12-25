@@ -1,0 +1,49 @@
+[0.030s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description -DCMAKE_INSTALL_PREFIX=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description
+[0.337s] -- The C compiler identification is GNU 11.4.0
+[0.338s] -- The CXX compiler identification is GNU 11.4.0
+[0.338s] -- Detecting C compiler ABI info
+[0.407s] -- Detecting C compiler ABI info - done
+[0.415s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.416s] -- Detecting C compile features
+[0.416s] -- Detecting C compile features - done
+[0.420s] -- Detecting CXX compiler ABI info
+[0.506s] -- Detecting CXX compiler ABI info - done
+[0.514s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.514s] -- Detecting CXX compile features
+[0.515s] -- Detecting CXX compile features - done
+[0.522s] -- Found ament_cmake: 1.3.15 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.708s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.847s] -- Found xacro: 2.1.1 (/opt/ros/humble/share/xacro/cmake)
+[0.851s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.942s] -- Added test 'lint_cmake' to check CMake code style
+[0.943s] -- Added test 'xmllint' to check XML markup files
+[0.945s] -- Configuring done
+[0.948s] -- Generating done
+[0.949s] -- Build files have been written to: /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
+[0.954s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description -DCMAKE_INSTALL_PREFIX=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description
+[0.956s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description -- -j8 -l8
+[0.993s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description -- -j8 -l8
+[1.003s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
+[1.011s] -- Install configuration: ""
+[1.011s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/urdf
+[1.011s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/urdf/wheelchair_real.urdf.xacro
+[1.011s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/urdf/wheelchair_sim.urdf.xacro
+[1.012s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/rviz
+[1.012s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/rviz/wheelchair.rviz
+[1.012s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/rviz/sim.rviz
+[1.013s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/ament_index/resource_index/package_run_dependencies/wheelchair_description
+[1.013s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/ament_index/resource_index/parent_prefix_path/wheelchair_description
+[1.013s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/ament_prefix_path.sh
+[1.013s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/ament_prefix_path.dsv
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/path.sh
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/path.dsv
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.bash
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.sh
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.zsh
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.dsv
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.dsv
+[1.014s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/ament_index/resource_index/packages/wheelchair_description
+[1.015s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/cmake/wheelchair_descriptionConfig.cmake
+[1.015s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/cmake/wheelchair_descriptionConfig-version.cmake
+[1.015s] -- Installing: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.xml
+[1.017s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description

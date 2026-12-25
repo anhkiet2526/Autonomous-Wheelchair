@@ -1,0 +1,3 @@
+[console_scripts]
+ubuntu_bridge = wheelchair_app_bridge.ubuntu_bridge:main
+

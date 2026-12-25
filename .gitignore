@@ -1,8 +1,0 @@
-# Thư mục sinh ra khi chạy colcon ở gốc workspace
-/build/
-/install/
-/log/
-
-# Cache Python
-__pycache__/
-*.pyc

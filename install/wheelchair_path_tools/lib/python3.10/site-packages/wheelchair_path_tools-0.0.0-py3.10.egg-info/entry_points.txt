@@ -1,0 +1,3 @@
+[console_scripts]
+odom_to_path = wheelchair_path_tools.odom_to_path:main
+

@@ -1,0 +1,1 @@
+/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_hardware/ament_cmake_environment_hooks/local_setup.bash

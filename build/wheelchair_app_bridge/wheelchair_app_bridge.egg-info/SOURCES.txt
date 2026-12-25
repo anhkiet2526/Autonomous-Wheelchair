@@ -1,0 +1,16 @@
+package.xml
+setup.cfg
+setup.py
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/PKG-INFO
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/SOURCES.txt
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/dependency_links.txt
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/entry_points.txt
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/requires.txt
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/top_level.txt
+../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/zip-safe
+resource/wheelchair_app_bridge
+test/test_copyright.py
+test/test_flake8.py
+test/test_pep257.py
+wheelchair_app_bridge/__init__.py
+wheelchair_app_bridge/ubuntu_bridge.py

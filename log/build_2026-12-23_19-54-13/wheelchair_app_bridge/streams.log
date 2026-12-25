@@ -1,0 +1,32 @@
+[1.427s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build
+[1.752s] running develop
+[1.920s] Removing /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair-app-bridge.egg-link (link to .)
+[1.948s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build
+[1.949s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_app_bridge': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_app_bridge build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/install.log --install-scripts $base/lib/wheelchair_app_bridge --single-version-externally-managed install_data --force
+[2.145s] running egg_info
+[2.145s] writing ../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/PKG-INFO
+[2.145s] writing dependency_links to ../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/dependency_links.txt
+[2.145s] writing entry points to ../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/entry_points.txt
+[2.146s] writing requirements to ../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/requires.txt
+[2.146s] writing top-level names to ../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/top_level.txt
+[2.148s] reading manifest file '../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/SOURCES.txt'
+[2.149s] writing manifest file '../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info/SOURCES.txt'
+[2.149s] running build
+[2.149s] running build_py
+[2.149s] copying wheelchair_app_bridge/ubuntu_bridge.py -> /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build/lib/wheelchair_app_bridge
+[2.150s] running install
+[2.150s] running install_lib
+[2.151s] creating /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair_app_bridge
+[2.151s] copying /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build/lib/wheelchair_app_bridge/__init__.py -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair_app_bridge
+[2.151s] copying /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build/lib/wheelchair_app_bridge/ubuntu_bridge.py -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair_app_bridge
+[2.151s] byte-compiling /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair_app_bridge/__init__.py to __init__.cpython-310.pyc
+[2.152s] byte-compiling /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair_app_bridge/ubuntu_bridge.py to ubuntu_bridge.cpython-310.pyc
+[2.158s] running install_data
+[2.158s] copying resource/wheelchair_app_bridge -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/share/ament_index/resource_index/packages
+[2.158s] copying package.xml -> /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/share/wheelchair_app_bridge
+[2.158s] running install_egg_info
+[2.160s] Copying ../../build/wheelchair_app_bridge/wheelchair_app_bridge.egg-info to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages/wheelchair_app_bridge-0.0.0-py3.10.egg-info
+[2.160s] running install_scripts
+[2.178s] Installing ubuntu_bridge script to /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/wheelchair_app_bridge
+[2.178s] writing list of installed files to '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/install.log'
+[2.203s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/src/wheelchair_app_bridge' returned '0': PYTHONPATH=/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_app_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/wheelchair_app_bridge build --build-base /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/build install --record /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_app_bridge/install.log --install-scripts $base/lib/wheelchair_app_bridge --single-version-externally-managed install_data --force

@@ -1,0 +1,36 @@
+[0.019s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description -DCMAKE_INSTALL_PREFIX=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description
+[0.216s] -- Found ament_cmake: 1.3.15 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.216s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.216s] -- Found xacro: 2.1.1 (/opt/ros/humble/share/xacro/cmake)
+[0.216s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.251s] -- Added test 'lint_cmake' to check CMake code style
+[0.252s] -- Added test 'xmllint' to check XML markup files
+[0.253s] -- Configuring done
+[0.259s] -- Generating done
+[0.260s] -- Build files have been written to: /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
+[0.395s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/anhkiet/Autonomous-Wheelchair/src/wheelchair_description -DCMAKE_INSTALL_PREFIX=/home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description
+[0.396s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description -- -j8 -l8
+[0.425s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description -- -j8 -l8
+[0.433s] Invoking command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
+[0.439s] -- Install configuration: ""
+[0.439s] -- Execute custom install script
+[0.440s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/urdf/wheelchair_real.urdf.xacro
+[0.441s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/urdf/wheelchair_sim.urdf.xacro
+[0.441s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/rviz/sim.rviz
+[0.441s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/rviz/wheelchair.rviz
+[0.442s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/ament_index/resource_index/package_run_dependencies/wheelchair_description
+[0.442s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/ament_index/resource_index/parent_prefix_path/wheelchair_description
+[0.443s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/ament_prefix_path.sh
+[0.443s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/ament_prefix_path.dsv
+[0.443s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/path.sh
+[0.444s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/environment/path.dsv
+[0.444s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.bash
+[0.444s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.sh
+[0.444s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.zsh
+[0.445s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/local_setup.dsv
+[0.445s] -- Symlinking: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.dsv
+[0.452s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/ament_index/resource_index/packages/wheelchair_description
+[0.452s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/cmake/wheelchair_descriptionConfig.cmake
+[0.452s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/cmake/wheelchair_descriptionConfig-version.cmake
+[0.452s] -- Up-to-date symlink: /home/anhkiet/Autonomous-Wheelchair/install/wheelchair_description/share/wheelchair_description/package.xml
+[0.454s] Invoked command in '/home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/anhkiet/Autonomous-Wheelchair/build/wheelchair_description
