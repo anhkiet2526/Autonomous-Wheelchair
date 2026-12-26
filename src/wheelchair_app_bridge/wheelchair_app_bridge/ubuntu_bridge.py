@@ -1,5 +1,48 @@
 #!/usr/bin/env python3
-fdshfkjsfsf
+"""
+Cau noi dien thoai <-> ROS 2 Humble qua Wi-Fi (TCP). Chay tren MAY TINH CUA XE.
+
+Dien thoai -> xe (moi lenh 1 dong chu, ket thuc bang \\n):
+    v,w              dieu khien tay, vi du "0.30,-0.80"  -> /cmd_vel
+    G,x,y,yaw        di toi diem (toa do trong he "map") -> Nav2 (action navigate_to_pose)
+    C                dung het: huy diem den, tat tu kham pha, dung xe
+    E1 / E0          bat / tat tu kham pha (chay explore_lite)
+    M                luu ban do vao thu muc ~/maps   (ban cu, van giu)
+
+  Quan ly map va diem (ban moi; moi map la 1 thu muc trong ~/wheelchair_maps):
+    LM               xin danh sach map            -> khung 5
+    NM,ten           tao map moi (va mo no)
+    OM,ten           mo map (chon map dang dung)  -> khung 6 (cac diem da luu)
+    LP               xin danh sach diem cua map dang mo -> khung 6
+    SP,ten,x,y,yaw   luu diem vao map dang mo (trung ten thi ghi de)
+    DP,ten           xoa diem
+    SM               luu ban do hien tai (map_saver_cli) vao thu muc cua map dang mo
+    RS               tao lai ban do (reset RTAB-Map)
+    CAM1 / CAM0      bat / tat gui anh camera ve dien thoai
+    PING             giu ket noi (bo qua)
+    PP,x,y,yaw       tinh duong di toi diem (Nav2 compute_path_to_pose) -> khung 8, chua di
+    RN,cu,moi        doi ten map (doi ca file .pgm/.yaml ben trong)
+
+Xe -> dien thoai (khung nhi phan: 1 byte loai + 4 byte do dai + noi dung, big-endian):
+    1 = ban do   (int32 w, int32 h, float32 res, float32 origin_x, float32 origin_y, du lieu zlib)
+    2 = vi tri   (float32 x, y, yaw trong he "map")
+    3 = thong bao chu (UTF-8)
+    4 = trang thai (1 byte: bit0 = dang tu kham pha, bit1 = dang di toi diem den)
+    5 = danh sach map  (UTF-8, moi dong 1 ten)
+    6 = cac diem cua map dang mo (UTF-8, moi dong "ten|x|y|yaw", yaw tinh bang rad)
+    7 = anh camera (JPEG)
+    8 = duong di (n cap float32 x, y trong he "map"; rong = xoa duong)
+    9 = hinh xem truoc cua map (ten map, "\n", roi anh PNG)
+   10 = ket qua diem den (1 byte: 1 = da toi, 2 = da huy, 3 = khong di duoc)
+
+Chay (khong can sudo):
+    source /opt/ros/humble/setup.bash
+    python3 ubuntu_bridge.py
+
+Can co san tren xe: RTAB-Map (topic /map, TF map->base_link), python3-numpy.
+Muon xem camera: dat CAMERA_TOPIC ben duoi (nen dung topic "/compressed"; topic anh tho can python3-opencv).
+Muon chon diem den: Nav2 dang chay.  Muon tu kham phan: sudo apt install ros-humble-explore-lite
+"""
 
 import json
 import math
@@ -18,7 +61,7 @@ import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import Twist
-from nav_msgs.msg import OccupancyGrid
+from nav_msgs.msg import OccupancyGrid, Path
 from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy, QoSProfile, QoSReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import CompressedImage, Image
@@ -31,7 +74,7 @@ except ImportError:
     cv2 = None
 
 try:
-    from nav2_msgs.action import NavigateToPose
+    from nav2_msgs.action import ComputePathToPose, NavigateToPose
     from rclpy.action import ActionClient
 
     HAVE_NAV2 = True
@@ -47,6 +90,11 @@ MAP_TOPIC = "/map"
 MAP_FRAME = "map"
 BASE_FRAME = "base_link"          # doi thanh base_footprint neu xe cua ban dung ten do
 NAV_ACTION = "navigate_to_pose"
+PATH_ACTION = "compute_path_to_pose"
+PLAN_TOPIC = "/plan"              # duong Nav2 dang di, chuyen tiep ve app khi dang tu hanh
+PLAN_MIN_INTERVAL = 0.5
+PATH_MAX_POINTS = 400
+THUMB_MAX_SIDE = 240              # canh dai nhat cua hinh xem truoc map (pixel)
 
 MAX_V = 1.0                       # m/s   - gioi han an toan
 MAX_W = 2.0                       # rad/s
@@ -67,14 +115,7 @@ EXPLORE_CMD = ["ros2", "run", "explore_lite", "explore"]
 MAP_SAVE_DIR = os.path.expanduser("~/maps")
 
 MAPS_DIR = os.path.expanduser("~/wheelchair_maps")   # moi map = 1 thu muc con, co file points.json
-RTABMAP_DATABASES = {
-    "Hanh lang": os.path.expanduser(
-        "~/.ros/map_scan_20261215_144701.db"
-    ),
-
-}
 POINTS_FILE = "points.json"
-
 
 # Camera: doi cho dung ten topic tren xe (xem bang: ros2 topic list | grep image)
 CAMERA_TOPIC = "/camera/color/image_raw/compressed"
@@ -85,7 +126,7 @@ JPEG_QUALITY = 60
 # Dich vu tao lai ban do cua RTAB-Map (thu lan luot)
 RESET_SERVICES = ["/rtabmap/reset", "/reset"]
 
-T_MAP, T_POSE, T_TEXT, T_STATE, T_MAPS, T_POINTS, T_IMAGE = 1, 2, 3, 4, 5, 6, 7
+T_MAP, T_POSE, T_TEXT, T_STATE, T_MAPS, T_POINTS, T_IMAGE, T_PATH, T_THUMB, T_RESULT = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 
 NAME_RE = re.compile(r"[\w\- ]{1,40}")    # ten map/diem: chu, so, _, -, dau cach (khong co / . , |)
 
@@ -108,6 +149,10 @@ class Bridge(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
         self.nav_client = ActionClient(self, NavigateToPose, NAV_ACTION) if HAVE_NAV2 else None
+        self.path_client = ActionClient(self, ComputePathToPose, PATH_ACTION) if HAVE_NAV2 else None
+        self._plan_last_t = 0.0
+        self._path_req = 0
+        self.create_subscription(Path, PLAN_TOPIC, self._on_plan, 10)
 
         self._conn = None
         self._send_lock = threading.Lock()
@@ -289,6 +334,12 @@ class Bridge(Node):
             self._save_active_map()
         elif head == "RS":
             self._reset_slam()
+        elif head == "PING":
+            pass
+        elif head == "PP":
+            self._cmd_path(line)
+        elif head == "RN":
+            self._rename_map(parts[1] if len(parts) > 1 else "", parts[2] if len(parts) > 2 else "")
         elif head == "CAM1":
             self._cam_on = True
         elif head == "CAM0":
@@ -456,6 +507,7 @@ class Bridge(Node):
             self._nav_active = False
             self._text("Nav2 từ chối điểm đến")
             self._send_state()
+            self._send_frame(T_RESULT, bytes([3]))
             return
         self._goal_handle = gh
         self._text("Đang đi tới điểm đến...")
@@ -474,6 +526,72 @@ class Bridge(Node):
         }
         self._text(names.get(status, f"Kết thúc (mã {status})"))
         self._send_state()
+        code = {GoalStatus.STATUS_SUCCEEDED: 1, GoalStatus.STATUS_CANCELED: 2}.get(status, 3)
+        self._send_frame(T_RESULT, bytes([code]))
+
+    # ---------- Duong di (xem truoc va dang di) ----------
+
+    def _send_path(self, poses):
+        pts = [(p.pose.position.x, p.pose.position.y) for p in poses]
+        if len(pts) > PATH_MAX_POINTS:
+            step = len(pts) / PATH_MAX_POINTS
+            pts = [pts[int(i * step)] for i in range(PATH_MAX_POINTS)] + [pts[-1]]
+        payload = b"".join(struct.pack(">ff", x, y) for x, y in pts)
+        self._send_frame(T_PATH, payload)
+
+    def _on_plan(self, msg):
+        if not self._nav_active or self._conn is None:
+            return
+        now = time.monotonic()
+        if now - self._plan_last_t < PLAN_MIN_INTERVAL:
+            return
+        self._plan_last_t = now
+        self._send_path(msg.poses)
+
+    def _cmd_path(self, line: str):
+        """PP,x,y,yaw: hoi Nav2 duong se di (khong di), gui ve app de ve len ban do."""
+        if not HAVE_NAV2:
+            self._text("Chưa cài nav2_msgs (sudo apt install ros-humble-nav2-msgs)")
+            return
+        try:
+            _, xs, ys, yaws = line.split(",")
+            x, y, yaw = float(xs), float(ys), float(yaws)
+        except ValueError:
+            self.get_logger().warn(f"Diem khong hop le: {line!r}")
+            return
+        self._send_frame(T_PATH, b"")  # xoa duong cu
+        if not self.path_client.server_is_ready():
+            self._text("Nav2 chưa chạy (không thấy compute_path_to_pose)")
+            return
+        goal = ComputePathToPose.Goal()
+        goal.goal.header.frame_id = MAP_FRAME
+        goal.goal.pose.position.x = x
+        goal.goal.pose.position.y = y
+        goal.goal.pose.orientation.z = math.sin(yaw / 2.0)
+        goal.goal.pose.orientation.w = math.cos(yaw / 2.0)
+        goal.use_start = False  # bat dau tu vi tri hien tai cua xe
+        self._path_req += 1
+        rid = self._path_req
+        fut = self.path_client.send_goal_async(goal)
+        fut.add_done_callback(lambda f, r=rid: self._on_path_response(f, r))
+
+    def _on_path_response(self, fut, rid):
+        gh = fut.result()
+        if not gh.accepted:
+            if rid == self._path_req:
+                self._text("Nav2 từ chối tính đường đi")
+            return
+        gh.get_result_async().add_done_callback(lambda f, r=rid: self._on_path_result(f, r))
+
+    def _on_path_result(self, fut, rid):
+        if rid != self._path_req or self._nav_active:
+            return  # co yeu cau moi hon, hoac xe da dang di (dung /plan)
+        res = fut.result()
+        poses = list(res.result.path.poses) if res.result is not None else []
+        if not poses:
+            self._text("Không tìm được đường tới điểm này")
+            return
+        self._send_path(poses)
 
     def _cancel_autonomy(self, msg=None):
         self._goal_id += 1  # cac phan hoi tre cua diem den cu se tu bo
@@ -574,6 +692,115 @@ class Bridge(Node):
             self._text(f"Không đọc được thư mục map: {e}")
             return
         self._send_frame(T_MAPS, "\n".join(names).encode("utf-8"))
+        self._send_thumbs(names)
+
+    @staticmethod
+    def _read_pgm(path: str):
+        """Doc file .pgm dang P5 (8 bit). Tra ve mang numpy (cao x rong) hoac None."""
+        with open(path, "rb") as f:
+            data = f.read()
+        pos = 0
+        tokens = []
+        while len(tokens) < 4 and pos < len(data):
+            while pos < len(data) and data[pos:pos + 1].isspace():
+                pos += 1
+            if pos < len(data) and data[pos:pos + 1] == b"#":
+                while pos < len(data) and data[pos:pos + 1] != b"\n":
+                    pos += 1
+                continue
+            start = pos
+            while pos < len(data) and not data[pos:pos + 1].isspace():
+                pos += 1
+            tokens.append(data[start:pos])
+        if len(tokens) < 4 or tokens[0] != b"P5":
+            return None
+        w, h, maxv = int(tokens[1]), int(tokens[2]), int(tokens[3])
+        if maxv > 255 or w <= 0 or h <= 0 or w * h > 100_000_000:
+            return None
+        pos += 1  # mot ky tu trang sau maxval
+        raw = np.frombuffer(data, dtype=np.uint8, count=w * h, offset=pos)
+        return raw.reshape(h, w)
+
+    @staticmethod
+    def _png_gray(img) -> bytes:
+        h, w = img.shape
+        raw = b"".join(b"\x00" + img[r].tobytes() for r in range(h))
+
+        def chunk(tag: bytes, body: bytes) -> bytes:
+            return struct.pack(">I", len(body)) + tag + body + struct.pack(">I", zlib.crc32(tag + body) & 0xFFFFFFFF)
+
+        return (b"\x89PNG\r\n\x1a\n"
+                + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 0, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw, 6))
+                + chunk(b"IEND", b""))
+
+    def _thumbnail(self, name: str):
+        """PNG xem truoc cua map (tu <map>/<map>.pgm), hoac None neu chua luu ban do."""
+        path = os.path.join(self._map_dir(name), name + ".pgm")
+        if not os.path.isfile(path):
+            return None
+        img = self._read_pgm(path)
+        if img is None:
+            return None
+        known = img != 205                       # 205 = vung chua biet trong map_saver
+        if known.any():
+            rows = np.where(known.any(axis=1))[0]
+            cols = np.where(known.any(axis=0))[0]
+            m = 3
+            img = img[max(rows[0] - m, 0): rows[-1] + m + 1, max(cols[0] - m, 0): cols[-1] + m + 1]
+        h, w = img.shape
+        f = max(1, int(math.ceil(max(h, w) / THUMB_MAX_SIDE)))
+        if f > 1:
+            ph, pw = (-h) % f, (-w) % f
+            img = np.pad(img, ((0, ph), (0, pw)), constant_values=205)
+            H, W = img.shape
+            img = img.reshape(H // f, f, W // f, f).min(axis=(1, 3))   # lay o toi nhat: giu duoc tuong mong
+        return self._png_gray(np.ascontiguousarray(img))
+
+    def _send_thumbs(self, names):
+        for n in names:
+            try:
+                png = self._thumbnail(n)
+            except Exception as e:
+                self.get_logger().warn(f"Khong tao duoc hinh map {n}: {e}")
+                continue
+            if png is not None:
+                self._send_frame(T_THUMB, n.encode("utf-8") + b"\n" + png)
+
+    def _rename_map(self, old: str, new: str):
+        old, new = old.strip(), new.strip()
+        if not self._valid_name(old) or not os.path.isdir(self._map_dir(old)):
+            self._text(f"Không có map: {old!r}")
+            return
+        if not self._valid_name(new):
+            self._text("Tên map không hợp lệ (chỉ chữ, số, dấu cách, _ và -)")
+            return
+        if old == new:
+            return
+        if os.path.exists(self._map_dir(new)):
+            self._text(f"Đã có map tên {new}")
+            return
+        try:
+            os.rename(self._map_dir(old), self._map_dir(new))
+            d = self._map_dir(new)
+            for ext in (".pgm", ".yaml"):
+                src = os.path.join(d, old + ext)
+                if os.path.isfile(src):
+                    os.rename(src, os.path.join(d, new + ext))
+            ypath = os.path.join(d, new + ".yaml")
+            if os.path.isfile(ypath):
+                with open(ypath, encoding="utf-8") as f:
+                    lines = f.read().splitlines()
+                lines = [("image: " + new + ".pgm") if ln.startswith("image:") else ln for ln in lines]
+                with open(ypath, "w", encoding="utf-8") as f:
+                    f.write("\n".join(lines) + "\n")
+        except OSError as e:
+            self._text(f"Không đổi được tên: {e}")
+            return
+        if self._active_map == old:
+            self._active_map = new
+        self._send_maps()
+        self._text(f"Đã đổi tên map thành {new}")
 
     def _new_map(self, name: str):
         name = name.strip()
@@ -707,6 +934,7 @@ class Bridge(Node):
                 )
                 if r.returncode == 0:
                     self._text(f"Đã lưu bản đồ vào map {name}")
+                    self._send_maps()
                 else:
                     self._text("Lưu bản đồ thất bại (đã cài nav2_map_server chưa, có /map chưa?)")
             except Exception as e:
@@ -823,4 +1051,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
