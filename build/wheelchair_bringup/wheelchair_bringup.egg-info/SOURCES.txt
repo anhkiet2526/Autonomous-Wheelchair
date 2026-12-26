@@ -9,6 +9,7 @@ setup.py
 ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/top_level.txt
 ../../build/wheelchair_bringup/wheelchair_bringup.egg-info/zip-safe
 config/wheelchair_sim_controllers.yaml
+launch/wheelchair_fusion.launch.py
 launch/wheelchair_nav_sim.launch.py
 launch/wheelchair_real.launch.py
 launch/wheelchair_sim.launch.py
